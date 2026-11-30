@@ -2,6 +2,23 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.38.0 · 30 Nov 2026
+
+### Added
+- Nostr without a server: in the “On this PC” account, Nostr authors (npub, nprofile, naddr or user@domain) can be followed without the kozue-nostr service. Kozue asks the relays for their articles directly (the usual ones and the ones the author announces) and shows them with their formatting.
+- Twitch as a feed without a server: in the “On this PC” account, a Twitch channel (twitch @channel or the channel's address) can be followed without the Live service, with its live stream (🔴) and its latest videos. Its articles have “Watch the stream” or “Watch the video” (in a Kozue window), “Floating window” and “In the browser”: Twitch doesn't allow its player to be embedded inside Kozue. When you import the OPML of an account with a server, its Twitch channels come along too.
+- Stations from their website: in “Add station or stream” you can enter the radio's website address (for example, bbradio.de). Kozue looks for the stream on the page and, if it isn't there, on Radio Browser (radio-browser.info), using only the station's name; if there are several stations, it lets you choose. The stream address still works as before.
+
+### Changed
+- The privacy policy now also covers Nostr relays, Twitch as a feed and Radio Browser.
+- Settings → Reading: in the “On this PC” account, “Live service” and “Nostr service” no longer appear, since they aren't used there (Twitch and Nostr work without a server).
+- Live: when you open a Twitch channel, Kozue asks right then whether it's streaming. Before, it relied on the last check (every 10 minutes), and a stream that had just started showed up as “Open the channel”.
+- Live: double-clicking a Twitch channel opens it in its Kozue window, like “Watch the stream” (before, in the browser). Enter still opens it in the browser.
+- Stations, Live channels (Twitch and the YouTube channels added with @channel) and filters now belong to each account: a new account starts clean. Before, all accounts shared them, even though they synced with each account's server. When you update, the accounts you already had keep a copy of what was there.
+
+### Fixed
+- Adding an “On this PC” account from Settings → Connection gave “t is not a function” and Kozue didn't switch to it (since 0.31.0; it worked from the setup wizard).
+
 ## 0.37.0 · 25 Nov 2026
 
 ### Added
