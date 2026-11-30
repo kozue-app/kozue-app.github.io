@@ -2,6 +2,17 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.39.0 · 30 Nov 2026
+
+### Changed
+- Twitch, without its API: Kozue no longer asks Twitch whether a channel is live, because it used an internal twitch.tv API that Twitch's terms don't allow for other apps (the official one requires signing in with Twitch). Twitch channels stay in Live as shortcuts: “Open the channel” (or double-click) opens it in its Kozue window or in the floating window, where you can see whether it's live. There's no longer a live notification or badge for Twitch.
+- In the “On this PC” account, “twitch @channel” in “Add feed” adds the channel to Live. Twitch as a feed (added in 0.38.0) is gone: those feeds say the channel has to be added in Live.
+- The privacy policy no longer lists requests to Twitch.
+- YouTube: Kozue no longer touches the YouTube player from the inside, because YouTube's terms don't allow it. To move a video to the floating window at the same second and to pause it when something else plays, it uses the player's API. Over a YouTube video, the mouse pointer hides when YouTube decides, not after 4 s. A window with the YouTube website (a channel opened from Live) is muted when something else plays, and plays again when you go back to it.
+
+### Fixed
+- With Bionic Reading on, the “Floating window” button next to a YouTube video showed its text split and out of place.
+
 ## 0.38.0 · 30 Nov 2026
 
 ### Added
