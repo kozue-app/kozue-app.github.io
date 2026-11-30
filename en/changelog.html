@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What's new in Kozue</title>
+<meta name="description" content="What's new in Kozue">
+<link rel="canonical" href="https://kozue.app/en/changelog.html">
+<link rel="alternate" hreflang="es" href="https://kozue.app/es/changelog.html">
+<link rel="alternate" hreflang="en" href="https://kozue.app/en/changelog.html">
+<link rel="alternate" hreflang="x-default" href="https://kozue.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What's new in Kozue">
+<meta property="og:description" content="What's new in Kozue">
+<meta property="og:url" content="https://kozue.app/en/changelog.html">
+
+<meta name="theme-color" content="#13213f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/icono-300.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/en/"><img src="/assets/img/icono-71.png" alt="" width="30" height="30">Kozue</a>
+    <nav class="nav" aria-label="Kozue">
+      <a href="/en/#funciones">Features</a>
+      <a href="/en/#descargar">Download</a>
+      <a href="/en/help.html">Help</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="https://github.com/kozue-app/kozue">GitHub</a>
+      <label class="lang"><span class="skip">Language</span>
+        <select id="lang" aria-label="Language" data-path="/{l}/changelog.html">
+          <option value="es" lang="es">Español</option><option value="en" lang="en" selected>English</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="wrap doc"><article>
+<h1>What's new in Kozue</h1>
+<p>What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on <a href="https://github.com/kozue-app/kozue/releases">GitHub</a>.</p>
+<h2>0.37.0 · 25 Nov 2026</h2>
+<h3>Added</h3>
+<ul><li>The license agreement (in English and Spanish) and the third-party license notices are installed next to Kozue.exe.</li></ul>
+<h3>Changed</h3>
+<ul><li>In the shortcuts help (?): Shift+click on the refresh button also asks Miniflux to refresh your feeds.</li></ul>
+<h3>Fixed</h3>
+<ul><li>The floating window for YouTube videos has its bar again, now above the video so it doesn't cover it: title, “Back to the article” and close. “Back to the article” always opens the video's article, even if you've moved on to another one and the list shows only unread, and brings the Kozue window to the front.</li></ul>
+<h2>0.36.0 · 22 Nov 2026</h2>
+<h3>Added</h3>
+<ul><li>Kozue is on the <a href="https://apps.microsoft.com/detail/9N1N12TKRVL7">Microsoft Store</a>, for free. It has its own data folder, so it can sit alongside the GitHub version.</li></ul>
+<h3>Fixed</h3>
+<ul><li>With no account yet (on the welcome screen), an empty round button showed above the list.</li></ul>
+<h2>0.35.0 · 18 Nov 2026</h2>
+<p>First public version.</p>
+<h3>Changed</h3>
+<ul><li>Versions are published at <a href="https://github.com/kozue-app/kozue/releases">github.com/kozue-app/kozue</a>, where you can also open issues (or use “Send to GitHub…” in Settings → Diagnostics). The publisher shown in Windows (“Installed apps”) is now “Kozue”.</li></ul>
+<h3>Fixed</h3>
+<ul><li>Opening “Add feed” before the folders had loaded (or with no folders) left “New folder…” selected without the name field, and subscribing failed. The name field now shows right away.</li></ul>
+  </article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yukio Mizuta</span>
+    <a href="/en/help.html">Help</a>
+    <a href="/en/changelog.html">What's new</a>
+    <a href="/en/privacy.html">Privacy</a>
+    <a href="/en/eula.html">License agreement</a>
+    <a href="/impressum.html">Legal notice</a>
+    <a href="https://github.com/kozue-app/kozue/issues">Report a bug</a>
+    <span>Contact: <span class="mail">hello@kozue.app</span></span>
+    <nav class="langs" aria-label="Language"><a href="/es/changelog.html" lang="es" hreflang="es">Español</a><a href="/en/changelog.html" lang="en" hreflang="en">English</a></nav>
+  </div>
+</footer>
+<script>
+  // Al elegir idioma: se recuerda (solo en este navegador) y se va a esa versión.
+  document.getElementById('lang').addEventListener('change', (ev) => {
+    const l = ev.target.value;
+    try { localStorage.setItem('kozue-web-lang', l); } catch {}
+    location.href = ev.target.dataset.path.replace('{l}', l);
+  });
+  document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kozue-web-lang', a.lang); } catch {} }));
+  const copy = document.getElementById('copy');
+  if (copy) copy.addEventListener('click', async () => {
+    const code = document.getElementById('winget');
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = copy.dataset.selected; }
+    setTimeout(() => { copy.textContent = copy.dataset.label; }, 1800);
+  });
+</script>
+</body>
+</html>

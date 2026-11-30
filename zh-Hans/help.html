@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>帮助 · Kozue</title>
+<meta name="description" content="如何把 Kozue 连接到 Miniflux、FreshRSS、Inoreader、Feedbin、Nextcloud News、NewsBlur、Tiny Tiny RSS 或 Fever，或者不用服务器直接使用，以及常见问题解答。">
+<link rel="canonical" href="https://kozue.app/zh-Hans/help.html">
+<link rel="alternate" hreflang="es" href="https://kozue.app/es/help.html">
+<link rel="alternate" hreflang="en" href="https://kozue.app/en/help.html">
+<link rel="alternate" hreflang="de" href="https://kozue.app/de/help.html">
+<link rel="alternate" hreflang="fr" href="https://kozue.app/fr/help.html">
+<link rel="alternate" hreflang="it" href="https://kozue.app/it/help.html">
+<link rel="alternate" hreflang="pt" href="https://kozue.app/pt/help.html">
+<link rel="alternate" hreflang="ar" href="https://kozue.app/ar/help.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://kozue.app/zh-Hant/help.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://kozue.app/zh-Hans/help.html">
+<link rel="alternate" hreflang="ja" href="https://kozue.app/ja/help.html">
+<link rel="alternate" hreflang="ko" href="https://kozue.app/ko/help.html">
+<link rel="alternate" hreflang="ru" href="https://kozue.app/ru/help.html">
+<link rel="alternate" hreflang="hi" href="https://kozue.app/hi/help.html">
+<link rel="alternate" hreflang="x-default" href="https://kozue.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="帮助 · Kozue">
+<meta property="og:description" content="如何把 Kozue 连接到 Miniflux、FreshRSS、Inoreader、Feedbin、Nextcloud News、NewsBlur、Tiny Tiny RSS 或 Fever，或者不用服务器直接使用，以及常见问题解答。">
+<meta property="og:url" content="https://kozue.app/zh-Hans/help.html">
+
+<meta name="theme-color" content="#13213f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/icono-300.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/zh-Hans/"><img src="/assets/img/icono-71.png" alt="" width="30" height="30">Kozue</a>
+    <nav class="nav" aria-label="Kozue">
+      <a href="/zh-Hans/#funciones">功能</a>
+      <a href="/zh-Hans/#descargar">下载</a>
+      <a href="/zh-Hans/help.html">帮助</a>
+      <a href="/en/privacy.html">隐私</a>
+      <a href="https://github.com/kozue-app/kozue">GitHub</a>
+      <label class="lang"><span class="skip">语言</span>
+        <select id="lang" aria-label="语言" data-path="/{l}/help.html">
+          <option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="ar" lang="ar">العربية</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="zh-Hans" lang="zh-Hans" selected>简体中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="ru" lang="ru">Русский</option><option value="hi" lang="hi">हिन्दी</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="wrap doc help"><article>
+  <h1>帮助</h1>
+  <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">本页内容</h2>
+    <ol>
+      <li><a href="#services">连接你的服务</a><ul><li><a href="#local">无需服务器</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader、BazQux 和其他支持 Google Reader API 的服务</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API（FreshRSS、Miniflux、Selfoss）</a></li></ul></li>
+      <li><a href="#trouble">连接不上时</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </nav>
+  <h2 id="services">连接你的服务</h2>
+  <p>第一次打开 Kozue 时，它会问你使用哪个服务。以后要添加其他账号：点击侧边栏顶部的“设置”按钮，再选“连接”→“添加账号”。你可以有多个账号，点击 Kozue 标志即可切换。</p>
+  <section class="guide" id="local" aria-labelledby="local-t">
+    <h3 id="local-t">无需服务器</h3>
+    <p>Kozue 自己下载你的订阅源，所有内容都保存在你的电脑上。无需注册任何东西。</p>
+    <h4>在 Kozue 中</h4><ol><li>选择“无需服务器”，然后点击“不用服务器开始”。</li><li>用侧边栏的 <strong>+</strong> 按钮添加订阅源：输入订阅源地址或网站地址都可以，Kozue 会找到它的订阅源。</li><li>如果你从其他阅读器转过来，用“导入 OPML…”导入订阅。</li></ol>
+    <p class="note">所有功能都能用，包括全文。唯一没有的是与其他设备同步：需要同步的话，请使用服务。</p>
+  </section>
+  <section class="guide" id="miniflux" aria-labelledby="miniflux-t">
+    <h3 id="miniflux-t">Miniflux</h3>
+    <h4>在 Miniflux 中</h4><ol><li>打开“设置”→“API 密钥”，创建一个新密钥（例如命名为 Kozue）。</li><li>复制密钥。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Miniflux。</li><li>“服务器 URL”：你打开 Miniflux 用的地址，不带 <code dir="ltr">/v1</code>（例如 <code dir="ltr">https://miniflux.example.com</code>）。</li><li>“API 密钥”：刚才复制的密钥。</li></ol>
+    <p class="note">配合 Miniflux，所有功能都能用：全文、服务器端搜索，以及在你的电脑之间同步标签、链接和筛选器。</p>
+  </section>
+  <section class="guide" id="freshrss" aria-labelledby="freshrss-t">
+    <h3 id="freshrss-t">FreshRSS</h3>
+    <h4>在 FreshRSS 中</h4><ol><li>以管理员身份在“管理”→“认证”中允许 API 访问。</li><li>在你的个人资料中设置 API 密码。它和登录网页的密码不同。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Google Reader API。</li><li>“服务器 URL”：你的 FreshRSS 地址，末尾加上 <code dir="ltr">/api/greader.php</code>（例如 <code dir="ltr">https://freshrss.example.com/api/greader.php</code>）。FreshRSS 会在你的个人资料中显示这个地址。</li><li>“用户名或邮箱”：你的 FreshRSS 用户名。“密码”：API 密码。</li></ol>
+    <p class="note">FreshRSS 也有 Fever API（见下文），但用 Google Reader API 还能添加订阅源和文件夹。</p>
+  </section>
+  <section class="guide" id="greader" aria-labelledby="greader-t">
+    <h3 id="greader-t">The Old Reader、BazQux 和其他支持 Google Reader API 的服务</h3>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Google Reader API。</li><li>“服务器 URL”：The Old Reader 用 <code dir="ltr">https://theoldreader.com</code>，BazQux 用 <code dir="ltr">https://bazqux.com</code>。</li><li>“用户名或邮箱”和“密码”：你账号的信息。</li></ol>
+    <p class="note">Miniflux 也有这个 API：在 Miniflux 的“设置”→“集成”→“Google Reader”中启用，设置专用的用户名和密码，再填入你的 Miniflux 地址。不过配合 Miniflux 时，还是它自己的连接方式更好，功能更多。</p>
+  </section>
+  <section class="guide" id="inoreader" aria-labelledby="inoreader-t">
+    <h3 id="inoreader-t">Inoreader</h3>
+    <h4>在 Inoreader 中</h4><ol><li>打开“偏好设置”→“开发者”，创建一个应用（名称随意，例如 Kozue）。</li><li>复制它的 App ID 和 App Key。</li><li>如果你用 Google 或 Apple 登录 Inoreader，请先为账号设置密码：Kozue 用邮箱和密码登录。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Inoreader。“服务器 URL”可以留空。</li><li>“用户名或邮箱”和“密码”：你 Inoreader 账号的信息。</li><li>“App ID”和“App Key”：你应用的信息。</li></ol>
+  </section>
+  <section class="guide" id="nextcloud" aria-labelledby="nextcloud-t">
+    <h3 id="nextcloud-t">Nextcloud News</h3>
+    <h4>在 Nextcloud News 中</h4><ol><li>如果还没装，请在你的 Nextcloud 上安装 News 应用。</li><li>在“个人设置”→“安全”→“设备与会话”中，创建一个名为 Kozue 的应用密码。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Nextcloud News。</li><li>“服务器 URL”：你的 Nextcloud 主地址（例如 <code dir="ltr">https://cloud.example.com</code>）。</li><li>“用户名或邮箱”：你的 Nextcloud 用户名。“密码”：应用密码。</li></ol>
+  </section>
+  <section class="guide" id="feedbin" aria-labelledby="feedbin-t">
+    <h3 id="feedbin-t">Feedbin</h3>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Feedbin。“服务器 URL”可以留空。</li><li>“用户名或邮箱”和“密码”：你 Feedbin 账号的邮箱和密码。</li></ol>
+    <p class="note">Feedbin 提供全文。它的标签在 Kozue 中显示为文件夹。</p>
+  </section>
+  <section class="guide" id="newsblur" aria-labelledby="newsblur-t">
+    <h3 id="newsblur-t">NewsBlur</h3>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：NewsBlur。除非你有自己的 NewsBlur 服务器，否则“服务器 URL”留空。</li><li>“用户名或邮箱”和“密码”：你 NewsBlur 账号的信息。</li></ol>
+    <p class="note">NewsBlur 提供全文。</p>
+  </section>
+  <section class="guide" id="ttrss" aria-labelledby="ttrss-t">
+    <h3 id="ttrss-t">Tiny Tiny RSS</h3>
+    <h4>在 Tiny Tiny RSS 中</h4><ol><li>在“偏好设置”中启用 API 访问并保存。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Tiny Tiny RSS。</li><li>“服务器 URL”：你打开 Tiny Tiny RSS 用的地址（例如 <code dir="ltr">https://example.com/tt-rss</code>）。</li><li>“用户名或邮箱”和“密码”：你用户的信息。</li></ol>
+    <p class="note">文件夹要在 Tiny Tiny RSS 的网页界面中创建和整理。</p>
+  </section>
+  <section class="guide" id="fever" aria-labelledby="fever-t">
+    <h3 id="fever-t">Fever API（FreshRSS、Miniflux、Selfoss）</h3>
+    <h4>在你的服务器上</h4><ol><li>FreshRSS：使用与 Google Reader API 相同的 API 密码（见 FreshRSS）。</li><li>Miniflux：在“设置”→“集成”→“Fever”中启用，并设置用户名和密码。</li></ol>
+    <h4>在 Kozue 中</h4><ol><li>“服务”：Fever API。</li><li>“服务器 URL”：FreshRSS 是以 <code dir="ltr">/api/fever.php</code> 结尾的地址；Miniflux 是以 <code dir="ltr">/fever/</code> 结尾的地址。</li><li>“用户名或邮箱”和“密码”：Fever API 的信息。</li></ol>
+    <p class="note">Fever 只能阅读和标记：订阅源要在服务器上添加和删除，也无法从 Kozue 导入 OPML。如果你的服务器有其他 API，建议改用那个。</p>
+  </section>
+  <h2 id="trouble">连接不上时</h2>
+  <p>Kozue 会告诉你发生了什么、该怎么做。最常见的情况：</p>
+  <ul><li><strong>密码无效：</strong>FreshRSS 要用 API 密码，而不是网页登录密码；Nextcloud 最好用应用密码（如果你开启了两步验证，就必须用）。</li><li><strong>“这个地址不是……”：</strong>检查地址的结尾（<code dir="ltr">/api/greader.php</code>、<code dir="ltr">/api/fever.php</code>、<code dir="ltr">/fever/</code>）。Miniflux 不要加 <code dir="ltr">/v1</code>。</li><li><strong><code dir="ltr">http://</code>：</strong>Kozue 只在你的家庭网络或 Tailscale 内使用 <code dir="ltr">http://</code>。在互联网上，地址必须是 <code dir="ltr">https://</code>。</li><li><strong>证书无效：</strong>已过期、自签名或属于其他名称。这种情况下 Kozue 不会发送你的密码。</li><li><strong>Tailscale 或 VPN：</strong>如果你的服务器在 Tailscale 上，请确认 Tailscale 已连接。使用 NordVPN 等 VPN 时，请把 Kozue 和 Tailscale 加入它的分离隧道（split tunneling）。</li></ul>
+  <h2 id="faq">常见问题</h2>
+  <h3 id="faq-1">Kozue 免费吗？</h3>
+  <p>免费。在 Microsoft Store 和 GitHub 上都免费，没有广告，也没有应用内购买。</p>
+  <h3 id="faq-2">我需要账号或服务器吗？</h3>
+  <p>不需要。选择“无需服务器”，Kozue 会把订阅源下载到你的电脑上。如果你已经在用订阅服务，连接之后就能读到和手机上一样的内容。</p>
+  <h3 id="faq-3">能和手机或其他电脑同步吗？</h3>
+  <p>使用服务的话可以：已读状态、收藏和订阅源都在服务器上，所以连接同一账号的任何应用都能看到相同内容。不用服务器时，一切都只在这台电脑上。</p>
+  <h3 id="faq-4">Kozue 会收集哪些数据？</h3>
+  <p>完全不收集。没有统计，也没有遥测，Kozue 不会自行发送任何东西。错误只记录在你的电脑上，只有你点击“发送到 GitHub…”时才会发送。详见<a href="/en/privacy.html">隐私政策</a>。</p>
+  <h3 id="faq-5">我的密码保存在哪里？</h3>
+  <p>保存在你的电脑上，由 Windows 加密。密码不会离开这台电脑，连设置备份里也没有。</p>
+  <h3 id="faq-6">怎样把其他阅读器的订阅搬过来？</h3>
+  <p>在原来的阅读器中导出 OPML 文件。在 Kozue 中，可以在设置向导最后导入，或者之后到“设置”→“数据”→“订阅（OPML）”→“导入…”。</p>
+  <h3 id="faq-7">能离线使用吗？</h3>
+  <p>能。使用服务时，Kozue 会在电脑上保留最多 1000 篇未读文章和所有收藏，离线时做的标记会在网络恢复后自动发送。不用服务器时，所有内容本来就在你的电脑上。</p>
+  <h3 id="faq-8">怎样把 Kozue 搬到另一台电脑？</h3>
+  <p>在“设置”→“数据”→“Kozue 设置”中点击“导出…”，再到另一台电脑上点击“导入…”。密码不包含在文件里：Kozue 会再让你输入。使用服务时，订阅源已经在服务器上；不用服务器时，请另外导出 OPML。</p>
+  <h3 id="faq-9">Store 版和 GitHub 版有什么区别？</h3>
+  <p>是同一个 Kozue。Store 版由 Microsoft 签名，会自动更新。GitHub 版需要下载新版本来更新。两者可以同时安装：各自分开保存数据。</p>
+  <h3 id="faq-10">Windows 提示无法识别安装程序。安全吗？</h3>
+  <p>GitHub 上的安装程序还没有签名，Windows 会对未签名的新应用显示警告。请点击“更多信息”→“仍要运行”。如果不想看到警告，请从 Microsoft Store 安装 Kozue。</p>
+  <h3 id="faq-11">有键盘快捷键吗？</h3>
+  <p>很多：<code dir="ltr">j</code> 和 <code dir="ltr">k</code> 切换文章，空格键向下翻页，<code dir="ltr">m</code> 标为已读或未读，<code dir="ltr">t</code> 显示全文……在 Kozue 中按 <code dir="ltr">?</code> 可以查看全部。</p>
+  <h3 id="faq-12">可以更改语言吗？</h3>
+  <p>可以，在“设置”→“外观”→“语言”中。Kozue 支持 13 种语言；“自动”会使用 Windows 的语言。</p>
+  <h3 id="faq-13">使用它需要什么？</h3>
+  <p>Windows 10（1809）或更高版本，64 位。</p>
+  <h3 id="faq-14">我发现了错误或有个想法，在哪里反馈？</h3>
+  <p>在 <a href="https://github.com/kozue-app/kozue/issues">GitHub</a>，或发邮件到 hello@kozue.app。如果 Kozue 出现错误，“设置”→“诊断”→“发送到 GitHub…”会帮你准备报告，不含你的地址和密码，发送前你可以先检查。</p>
+  </article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yukio Mizuta</span>
+    <a href="/zh-Hans/help.html">帮助</a>
+    <a href="/en/changelog.html">更新内容</a>
+    <a href="/en/privacy.html">隐私</a>
+    <a href="/en/eula.html">许可协议</a>
+    <a href="/impressum.html">法律声明</a>
+    <a href="https://github.com/kozue-app/kozue/issues">报告错误</a>
+    <span>联系: <span class="mail">hello@kozue.app</span></span>
+    <nav class="langs" aria-label="语言"><a href="/es/help.html" lang="es" hreflang="es">Español</a><a href="/en/help.html" lang="en" hreflang="en">English</a><a href="/de/help.html" lang="de" hreflang="de">Deutsch</a><a href="/fr/help.html" lang="fr" hreflang="fr">Français</a><a href="/it/help.html" lang="it" hreflang="it">Italiano</a><a href="/pt/help.html" lang="pt" hreflang="pt">Português</a><a href="/ar/help.html" lang="ar" hreflang="ar">العربية</a><a href="/zh-Hant/help.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="/zh-Hans/help.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/ja/help.html" lang="ja" hreflang="ja">日本語</a><a href="/ko/help.html" lang="ko" hreflang="ko">한국어</a><a href="/ru/help.html" lang="ru" hreflang="ru">Русский</a><a href="/hi/help.html" lang="hi" hreflang="hi">हिन्दी</a></nav>
+  </div>
+</footer>
+<script>
+  // Al elegir idioma: se recuerda (solo en este navegador) y se va a esa versión.
+  document.getElementById('lang').addEventListener('change', (ev) => {
+    const l = ev.target.value;
+    try { localStorage.setItem('kozue-web-lang', l); } catch {}
+    location.href = ev.target.dataset.path.replace('{l}', l);
+  });
+  document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kozue-web-lang', a.lang); } catch {} }));
+  const copy = document.getElementById('copy');
+  if (copy) copy.addEventListener('click', async () => {
+    const code = document.getElementById('winget');
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = copy.dataset.selected; }
+    setTimeout(() => { copy.textContent = copy.dataset.label; }, 1800);
+  });
+</script>
+</body>
+</html>

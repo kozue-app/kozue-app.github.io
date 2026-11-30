@@ -110,6 +110,22 @@ kbd { font-family: var(--font-mono); font-size: .8rem; border: 1px solid var(--l
 .doc p, .doc ul { margin-block-start: 14px; }
 .doc ul { padding-inline-start: 1.2em; }
 .doc li + li { margin-block-start: 6px; }
+.doc h3 { font-size: 1.1rem; margin-block-start: 28px; }
+.doc ol { padding-inline-start: 1.4em; margin-block-start: 10px; }
+.doc li > ul { margin-block-start: 6px; }
+.doc code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* Ayuda: índice, una tarjeta por servicio y las preguntas */
+.toc { margin-block-start: 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.toc h2 { font-size: .8rem; margin: 0; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.toc ol { margin: 10px 0 0; }
+.toc ul { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin-block-start: 6px; list-style: none; font-size: .92rem; }
+.toc ul li + li { margin-block-start: 0; }
+.guide { margin-block-start: 20px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.guide h3 { margin-block-start: 0; font-size: 1.2rem; }
+.guide h4 { margin: 16px 0 0; font-size: .8rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.guide .note { color: var(--muted); font-size: .95rem; border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
+.help [id] { scroll-margin-block-start: 16px; }
 
 footer { border-block-start: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 28px; font-size: .88rem; color: var(--muted); }
@@ -119,7 +135,7 @@ footer .langs a { color: var(--muted); }
 
 /* Escrituras ligadas o sin mayúsculas (árabe, devanagari, CJK): sin espaciado entre letras ni letra monoespaciada en
    las etiquetas (en árabe y hindi el espaciado separa las letras que van unidas). */
-:is(:lang(ar), :lang(hi), :lang(ja), :lang(ko), :lang(zh)) :is(.kicker, .soon) { font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
+:is(:lang(ar), :lang(hi), :lang(ja), :lang(ko), :lang(zh)) :is(.kicker, .soon, .toc h2, .guide h4) { font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
 :is(:lang(ar), :lang(hi)) .services li { font-family: var(--font-body); }
 
 @media (max-width: 860px) {

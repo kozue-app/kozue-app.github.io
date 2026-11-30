@@ -28,6 +28,7 @@
     <nav class="nav" aria-label="Kozue">
       <a href="/en/#funciones">Features</a>
       <a href="/en/#descargar">Download</a>
+      <a href="/en/help.html">Help</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="https://github.com/kozue-app/kozue">GitHub</a>
       <label class="lang"><span class="skip">Language</span>
@@ -49,11 +50,11 @@
 <p>Yukio Mizuta (Giovanni Ceballos Contreras)<br>c/o Autorenglück #49349<br>Albert-Einstein-Str. 47<br>02977 Hoyerswerda<br>Germany<br>Email: <a href="mailto:hello@kozue.app">hello@kozue.app</a></p>
 <h2>What Kozue stores on your PC</h2>
 <p>In Kozue's data folder, in your Windows account:</p>
-<ul><li>Your settings and your accounts (the service address and user name).</li><li>The passwords, keys and tokens of your accounts, encrypted with Windows data protection (only your Windows user can decrypt them).</li><li>Your feeds, folders and articles: those Kozue downloads in serverless mode and those it keeps for offline reading.</li><li>Your tags, saved links, filters and the playback position of what you listen to or watch.</li><li>A log of Kozue's errors (<code>errores.json</code>). It may include addresses of your services or feeds; Kozue removes them, along with keys, email addresses and your Windows user name, before showing the log or before you send it.</li></ul>
+<ul><li>Your settings and your accounts (the service address and user name).</li><li>The passwords, keys and tokens of your accounts, encrypted with Windows data protection (only your Windows user can decrypt them).</li><li>Your feeds, folders and articles: those Kozue downloads in serverless mode and those it keeps for offline reading.</li><li>Your tags, saved links, filters and the playback position of what you listen to or watch.</li><li>A log of Kozue's errors (<code dir="ltr">errores.json</code>). It may include addresses of your services or feeds; Kozue removes them, along with keys, email addresses and your Windows user name, before showing the log or before you send it.</li></ul>
 <p>None of this leaves your PC except in the cases below. You can delete it by uninstalling Kozue or removing an account in Kozue.</p>
 <h2>What Kozue connects to</h2>
 <p>Kozue only connects to what you choose to use:</p>
-<ul><li><strong>Your feed service</strong> (Miniflux, Feedbin, Inoreader, Nextcloud News or another), with your credentials, to read and mark your articles. If you use Kozue's sync, your tags, saved links, filters and channels are stored on that same service. That service handles your data under its own policy.</li><li><strong>The websites and feeds you subscribe to</strong>: without a server, Kozue downloads feeds and site icons directly. When you ask for an article's full text, it downloads the article's page.</li><li><strong>What articles contain</strong>: images, audio, video and embedded content (for example, YouTube videos, which Kozue loads from <code>youtube-nocookie.com</code>) load from their servers when you open the article.</li><li><strong>YouTube and Twitch</strong>, if you add channels to Live or a YouTube address: Kozue checks their sites to see what is live and to find a channel's feed.</li><li><strong>Radio stations and podcasts</strong> you listen to.</li><li><strong>Optional services you set up yourself</strong> (Live and Nostr): Kozue requests what you need through the address you enter.</li></ul>
+<ul><li><strong>Your feed service</strong> (Miniflux, Feedbin, Inoreader, Nextcloud News or another), with your credentials, to read and mark your articles. If you use Kozue's sync, your tags, saved links, filters and channels are stored on that same service. That service handles your data under its own policy.</li><li><strong>The websites and feeds you subscribe to</strong>: without a server, Kozue downloads feeds and site icons directly. When you ask for an article's full text, it downloads the article's page.</li><li><strong>What articles contain</strong>: images, audio, video and embedded content (for example, YouTube videos, which Kozue loads from <code dir="ltr">youtube-nocookie.com</code>) load from their servers when you open the article.</li><li><strong>YouTube and Twitch</strong>, if you add channels to Live or a YouTube address: Kozue checks their sites to see what is live and to find a channel's feed.</li><li><strong>Radio stations and podcasts</strong> you listen to.</li><li><strong>Optional services you set up yourself</strong> (Live and Nostr): Kozue requests what you need through the address you enter.</li></ul>
 <p>In all these connections, the receiving server sees your IP address and the usual data of a web request, as with any browser. Kozue adds no identifiers of its own.</p>
 <h2>Error reports</h2>
 <p>Kozue never sends errors on its own. In Settings → Diagnostics you can view, copy or save the error log. &quot;Send to GitHub…&quot; opens your browser with a ready-made report (Kozue and Windows versions, language, service type without its address, and the errors, without private data). You review it and send it yourself, with your GitHub account. Reports are public and GitHub handles them under its own policy.</p>
@@ -72,6 +73,8 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Yukio Mizuta</span>
+    <a href="/en/help.html">Help</a>
+    <a href="/en/changelog.html">What's new</a>
     <a href="/en/privacy.html">Privacy</a>
     <a href="/en/eula.html">License agreement</a>
     <a href="/impressum.html">Legal notice</a>

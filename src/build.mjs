@@ -4,7 +4,7 @@
 // La salida se sube tal cual (GitHub Pages sirve la raíz del repo). Sin dependencias.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LANGS, NATIVE, RTL, T } from './strings.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +23,16 @@ const write = (rel, html) => {
   fs.writeFileSync(p, html);
 };
 const shots = (l) => (l === 'es' ? 'es' : 'en');
+
+// Ayuda (guías de conexión y preguntas frecuentes) de cada idioma, desde src/help/<idioma>.mjs. Un idioma sin archivo
+// enlaza a la de inglés. Las novedades solo están en es y en (src/changelog.<idioma>.md): los demás enlazan a en.
+const HELP = {};
+for (const l of LANGS) {
+  const f = path.join(ROOT, 'src', 'help', `${l}.mjs`);
+  if (fs.existsSync(f)) HELP[l] = (await import(pathToFileURL(f).href)).default;
+}
+const helpLang = (l) => (HELP[l] ? l : 'en');
+const changesLang = (l) => (l === 'es' ? 'es' : 'en');
 
 // Cabecera común: idioma, título, descripción, enlaces a las otras versiones y tarjeta para redes.
 function head(l, { title, description, pathFor, alternates = LANGS, ogImage = true }) {
@@ -57,6 +67,7 @@ ${ogImage ? `<meta property="og:image" content="${SITE}/assets/img/og.jpg">\n<me
     <nav class="nav" aria-label="Kozue">
       <a href="/${l}/#funciones">${esc(t.navFeatures)}</a>
       <a href="/${l}/#descargar">${esc(t.navDownload)}</a>
+      <a href="/${helpLang(l)}/help.html">${esc((HELP[l] || HELP.en).nav)}</a>
       <a href="/${t.privacyPage}/privacy.html">${esc(t.navPrivacy)}</a>
       <a href="https://github.com/kozue-app/kozue">GitHub</a>
       <label class="lang"><span class="skip">${esc(t.language)}</span>
@@ -76,6 +87,8 @@ function foot(l, pathFor, alternates = LANGS) {
 <footer>
   <div class="wrap">
     <span>© 2026 Yukio Mizuta</span>
+    <a href="/${helpLang(l)}/help.html">${esc((HELP[l] || HELP.en).nav)}</a>
+    <a href="/${changesLang(l)}/changelog.html">${esc((HELP[l] || HELP.en).changes)}</a>
     <a href="/${t.privacyPage}/privacy.html">${esc(t.navPrivacy)}</a>
     <a href="/${t.privacyPage}/eula.html">${esc(t.license)}</a>
     <a href="/impressum.html">${esc(t.impressum)}</a>
@@ -226,21 +239,72 @@ function home(l) {
 ` + foot(l, pathFor);
 }
 
-// Markdown sencillo de las políticas: títulos ##, párrafos, listas, **negrita**, `código`, [enlaces](url) y saltos «  ».
+// Marcas dentro de una línea: **negrita**, `código` y [enlaces](url) (los de los textos legales, a sus páginas).
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => `<a href="${url.replace(/^PRIVACY\.es\.md$/, '/es/privacy.html').replace(/^PRIVACY\.md$/, '/en/privacy.html').replace(/^EULA\.es\.md$/, '/es/eula.html').replace(/^EULA\.md$/, '/en/eula.html')}">${txt}</a>`);
+
+// Markdown sencillo de las políticas y las novedades: títulos # ## ###, párrafos, listas (con un nivel dentro, «  - »),
+// **negrita**, `código`, [enlaces](url) y saltos «  ». Un bloque puede empezar por un título y seguir con una lista.
 function md(src) {
-  const inline = (s) => esc(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => `<a href="${url.replace(/^PRIVACY\.es\.md$/, '/es/privacy.html').replace(/^PRIVACY\.md$/, '/en/privacy.html').replace(/^EULA\.es\.md$/, '/es/eula.html').replace(/^EULA\.md$/, '/en/eula.html')}">${txt}</a>`);
   const out = [];
   for (const block of src.trim().split(/\n\s*\n/)) {
     const lines = block.split('\n');
-    if (/^# /.test(lines[0])) out.push(`<h1>${inline(lines[0].slice(2))}</h1>`);
-    else if (/^## /.test(lines[0])) out.push(`<h2>${inline(lines[0].slice(3))}</h2>`);
-    else if (lines.every((x) => /^- /.test(x))) out.push(`<ul>${lines.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`);
-    else out.push(`<p>${lines.map((x) => inline(x.replace(/ {2}$/, ''))).join(/ {2}$/.test(lines[0]) ? '<br>' : ' ')}</p>`);
+    const h = lines[0].match(/^(#{1,3}) (.+)$/);
+    if (h) {
+      out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);
+      lines.shift();
+      if (!lines.length) continue;
+    }
+    if (lines.every((x) => /^( {2})?- /.test(x))) {
+      let html = '<ul>';
+      lines.forEach((x, i) => {
+        const sub = x.startsWith('  ');
+        const nextSub = /^ {2}- /.test(lines[i + 1] || '');
+        html += `<li>${inline(x.replace(/^ *- /, ''))}`;
+        if (!sub && nextSub) html += '<ul>';
+        else html += '</li>';
+        if (sub && !nextSub) html += '</ul></li>';
+      });
+      out.push(html + '</ul>');
+    } else out.push(`<p>${lines.map((x) => inline(x.replace(/ {2}$/, ''))).join(/ {2}$/.test(lines[0]) ? '<br>' : ' ')}</p>`);
   }
   return out.join('\n');
+}
+
+// La ayuda: índice, guía de cada servicio (pasos en el servicio y en Kozue), si no conecta y preguntas frecuentes.
+function help(l) {
+  const h = HELP[l];
+  const t = T[l];
+  const langs = LANGS.filter((a) => HELP[a]);
+  const pathFor = (a) => `/${a}/help.html`;
+  const fill = (s) => inline(s).replace('{privacy}', `/${t.privacyPage}/privacy.html`);
+  const ol = (items) => `<ol>${items.map((x) => `<li>${fill(x)}</li>`).join('')}</ol>`;
+  const guide = (g) => `<section class="guide" id="${g.id}" aria-labelledby="${g.id}-t">
+    <h3 id="${g.id}-t">${esc(g.h)}</h3>${g.p ? `\n    <p>${fill(g.p)}</p>` : ''}${g.service ? `
+    <h4>${esc(g.id === 'fever' ? h.inServer : h.inService.replace('{s}', g.h))}</h4>${ol(g.service)}` : ''}
+    <h4>${esc(h.inKozue)}</h4>${ol(g.kozue)}${g.note ? `\n    <p class="note">${fill(g.note)}</p>` : ''}
+  </section>`;
+  const [troubleIntro, ...troubleItems] = h.trouble;
+  const body = `<h1>${esc(h.h1)}</h1>
+  <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">${esc(h.toc)}</h2>
+    <ol>
+      <li><a href="#services">${esc(h.guidesH)}</a><ul>${h.guides.map((g) => `<li><a href="#${g.id}">${esc(g.h)}</a></li>`).join('')}</ul></li>
+      <li><a href="#trouble">${esc(h.troubleH)}</a></li>
+      <li><a href="#faq">${esc(h.faqH)}</a></li>
+    </ol>
+  </nav>
+  <h2 id="services">${esc(h.guidesH)}</h2>
+  <p>${fill(h.guidesIntro)}</p>
+  ${h.guides.map(guide).join('\n  ')}
+  <h2 id="trouble">${esc(h.troubleH)}</h2>
+  <p>${fill(troubleIntro)}</p>
+  <ul>${troubleItems.map((x) => `<li>${fill(x)}</li>`).join('')}</ul>
+  <h2 id="faq">${esc(h.faqH)}</h2>
+  ${h.faq.map(([q, a], i) => `<h3 id="faq-${i + 1}">${esc(q)}</h3>\n  <p>${fill(a)}</p>`).join('\n  ')}`;
+  return head(l, { title: h.title, description: h.description, pathFor, alternates: langs, ogImage: false })
+    + `\n  <div class="wrap doc help"><article>\n  ${body}\n  </article></div>\n` + foot(l, pathFor, langs);
 }
 
 // Textos legales en es y en, desde src/<nombre>.<idioma>.md: la privacidad y la licencia de uso (copias de legal/ de
@@ -319,7 +383,8 @@ function notFound() {
 }
 
 for (const l of LANGS) write(`${l}/index.html`, home(l));
-for (const l of ['es', 'en']) for (const name of ['privacy', 'eula']) write(`${l}/${name}.html`, doc(name, l));
+for (const l of ['es', 'en']) for (const name of ['privacy', 'eula', 'changelog']) write(`${l}/${name}.html`, doc(name, l));
+for (const l of Object.keys(HELP)) write(`${l}/help.html`, help(l));
 write('impressum.html', impressum());
 write('index.html', root());
 write('404.html', notFound());

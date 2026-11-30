@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayuda · Kozue</title>
+<meta name="description" content="Cómo conectar Kozue con Miniflux, FreshRSS, Inoreader, Feedbin, Nextcloud News, NewsBlur, Tiny Tiny RSS o Fever, o usarlo sin servidor, y respuestas a las preguntas frecuentes.">
+<link rel="canonical" href="https://kozue.app/es/help.html">
+<link rel="alternate" hreflang="es" href="https://kozue.app/es/help.html">
+<link rel="alternate" hreflang="en" href="https://kozue.app/en/help.html">
+<link rel="alternate" hreflang="de" href="https://kozue.app/de/help.html">
+<link rel="alternate" hreflang="fr" href="https://kozue.app/fr/help.html">
+<link rel="alternate" hreflang="it" href="https://kozue.app/it/help.html">
+<link rel="alternate" hreflang="pt" href="https://kozue.app/pt/help.html">
+<link rel="alternate" hreflang="ar" href="https://kozue.app/ar/help.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://kozue.app/zh-Hant/help.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://kozue.app/zh-Hans/help.html">
+<link rel="alternate" hreflang="ja" href="https://kozue.app/ja/help.html">
+<link rel="alternate" hreflang="ko" href="https://kozue.app/ko/help.html">
+<link rel="alternate" hreflang="ru" href="https://kozue.app/ru/help.html">
+<link rel="alternate" hreflang="hi" href="https://kozue.app/hi/help.html">
+<link rel="alternate" hreflang="x-default" href="https://kozue.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayuda · Kozue">
+<meta property="og:description" content="Cómo conectar Kozue con Miniflux, FreshRSS, Inoreader, Feedbin, Nextcloud News, NewsBlur, Tiny Tiny RSS o Fever, o usarlo sin servidor, y respuestas a las preguntas frecuentes.">
+<meta property="og:url" content="https://kozue.app/es/help.html">
+
+<meta name="theme-color" content="#13213f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/icono-300.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/es/"><img src="/assets/img/icono-71.png" alt="" width="30" height="30">Kozue</a>
+    <nav class="nav" aria-label="Kozue">
+      <a href="/es/#funciones">Funciones</a>
+      <a href="/es/#descargar">Descargar</a>
+      <a href="/es/help.html">Ayuda</a>
+      <a href="/es/privacy.html">Privacidad</a>
+      <a href="https://github.com/kozue-app/kozue">GitHub</a>
+      <label class="lang"><span class="skip">Idioma</span>
+        <select id="lang" aria-label="Idioma" data-path="/{l}/help.html">
+          <option value="es" lang="es" selected>Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="ar" lang="ar">العربية</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="ru" lang="ru">Русский</option><option value="hi" lang="hi">हिन्दी</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="wrap doc help"><article>
+  <h1>Ayuda</h1>
+  <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En esta página</h2>
+    <ol>
+      <li><a href="#services">Conectar tu servicio</a><ul><li><a href="#local">Sin servidor</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux y otros con API de Google Reader</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">API de Fever (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
+      <li><a href="#trouble">Si no conecta</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ol>
+  </nav>
+  <h2 id="services">Conectar tu servicio</h2>
+  <p>La primera vez que abres Kozue te pregunta qué servicio usas. Para añadir otra cuenta más tarde: el botón «Ajustes», arriba en la barra lateral, y luego «Conexión» → «Añadir cuenta». Puedes tener varias y pasar de una a otra pulsando el logo de Kozue.</p>
+  <section class="guide" id="local" aria-labelledby="local-t">
+    <h3 id="local-t">Sin servidor</h3>
+    <p>Kozue descarga tus feeds él mismo y lo guarda todo en tu PC. No necesitas registrarte en nada.</p>
+    <h4>En Kozue</h4><ol><li>Elige «Sin servidor» y pulsa «Empezar sin servidor».</li><li>Añade fuentes con el botón <strong>+</strong> de la barra lateral: vale la dirección del feed o la de la web, y Kozue encuentra su feed.</li><li>Si vienes de otro lector, importa tus suscripciones con «Importar OPML…».</li></ol>
+    <p class="note">Funciona todo, también el texto completo. Lo único que no hay es sincronización con otros dispositivos: para eso, usa un servicio.</p>
+  </section>
+  <section class="guide" id="miniflux" aria-labelledby="miniflux-t">
+    <h3 id="miniflux-t">Miniflux</h3>
+    <h4>En Miniflux</h4><ol><li>Abre «Ajustes» → «Claves API» y crea una clave nueva (por ejemplo, con el nombre Kozue).</li><li>Copia la clave.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: Miniflux.</li><li>«URL del servidor»: la dirección con la que entras en Miniflux, sin <code dir="ltr">/v1</code> (por ejemplo, <code dir="ltr">https://miniflux.example.com</code>).</li><li>«API key»: la clave que acabas de copiar.</li></ol>
+    <p class="note">Con Miniflux funciona todo: texto completo, búsqueda en el servidor y sincronización de etiquetas, enlaces y filtros entre tus PC.</p>
+  </section>
+  <section class="guide" id="freshrss" aria-labelledby="freshrss-t">
+    <h3 id="freshrss-t">FreshRSS</h3>
+    <h4>En FreshRSS</h4><ol><li>Como administrador, en «Administración» → «Autenticación», activa el acceso a la API.</li><li>En tu perfil, ponle una contraseña de API. Es distinta de la de entrar en la web.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: API de Google Reader.</li><li>«URL del servidor»: la dirección de tu FreshRSS terminada en <code dir="ltr">/api/greader.php</code> (por ejemplo, <code dir="ltr">https://freshrss.example.com/api/greader.php</code>). FreshRSS la enseña en tu perfil.</li><li>«Usuario o correo»: tu usuario de FreshRSS. «Contraseña»: la contraseña de API.</li></ol>
+    <p class="note">FreshRSS también tiene API de Fever (ver más abajo), pero con la de Google Reader puedes además añadir fuentes y carpetas.</p>
+  </section>
+  <section class="guide" id="greader" aria-labelledby="greader-t">
+    <h3 id="greader-t">The Old Reader, BazQux y otros con API de Google Reader</h3>
+    <h4>En Kozue</h4><ol><li>«Servicio»: API de Google Reader.</li><li>«URL del servidor»: <code dir="ltr">https://theoldreader.com</code> para The Old Reader o <code dir="ltr">https://bazqux.com</code> para BazQux.</li><li>«Usuario o correo» y «Contraseña»: los de tu cuenta.</li></ol>
+    <p class="note">Miniflux también tiene esta API: actívala en Miniflux en «Ajustes» → «Integraciones» → «Google Reader», con un usuario y una contraseña propios, y usa la dirección de tu Miniflux. Aun así, con Miniflux es mejor su conexión propia, que tiene más funciones.</p>
+  </section>
+  <section class="guide" id="inoreader" aria-labelledby="inoreader-t">
+    <h3 id="inoreader-t">Inoreader</h3>
+    <h4>En Inoreader</h4><ol><li>Abre «Preferencias» → «Desarrollador» y crea una app (el nombre da igual, por ejemplo Kozue).</li><li>Copia su App ID y su App Key.</li><li>Si entras en Inoreader con Google o Apple, ponle antes una contraseña a tu cuenta: Kozue entra con correo y contraseña.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: Inoreader. La «URL del servidor» puede quedarse vacía.</li><li>«Usuario o correo» y «Contraseña»: los de tu cuenta de Inoreader.</li><li>«App ID» y «App Key»: los de tu app.</li></ol>
+  </section>
+  <section class="guide" id="nextcloud" aria-labelledby="nextcloud-t">
+    <h3 id="nextcloud-t">Nextcloud News</h3>
+    <h4>En Nextcloud News</h4><ol><li>Instala la app News en tu Nextcloud, si no la tienes.</li><li>En «Ajustes personales» → «Seguridad» → «Dispositivos y sesiones», crea una contraseña de aplicación con el nombre Kozue.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: Nextcloud News.</li><li>«URL del servidor»: la dirección principal de tu Nextcloud (por ejemplo, <code dir="ltr">https://nube.example.com</code>).</li><li>«Usuario o correo»: tu usuario de Nextcloud. «Contraseña»: la contraseña de aplicación.</li></ol>
+  </section>
+  <section class="guide" id="feedbin" aria-labelledby="feedbin-t">
+    <h3 id="feedbin-t">Feedbin</h3>
+    <h4>En Kozue</h4><ol><li>«Servicio»: Feedbin. La «URL del servidor» puede quedarse vacía.</li><li>«Usuario o correo» y «Contraseña»: el correo y la contraseña de tu cuenta de Feedbin.</li></ol>
+    <p class="note">Feedbin ofrece texto completo. Sus etiquetas salen en Kozue como carpetas.</p>
+  </section>
+  <section class="guide" id="newsblur" aria-labelledby="newsblur-t">
+    <h3 id="newsblur-t">NewsBlur</h3>
+    <h4>En Kozue</h4><ol><li>«Servicio»: NewsBlur. Deja vacía la «URL del servidor», salvo que tengas tu propio servidor de NewsBlur.</li><li>«Usuario o correo» y «Contraseña»: los de tu cuenta de NewsBlur.</li></ol>
+    <p class="note">NewsBlur ofrece texto completo.</p>
+  </section>
+  <section class="guide" id="ttrss" aria-labelledby="ttrss-t">
+    <h3 id="ttrss-t">Tiny Tiny RSS</h3>
+    <h4>En Tiny Tiny RSS</h4><ol><li>En «Preferencias», activa «Habilitar API» y guarda.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: Tiny Tiny RSS.</li><li>«URL del servidor»: la dirección con la que abres Tiny Tiny RSS (por ejemplo, <code dir="ltr">https://example.com/tt-rss</code>).</li><li>«Usuario o correo» y «Contraseña»: los de tu usuario.</li></ol>
+    <p class="note">Las carpetas se crean y se ordenan en la web de Tiny Tiny RSS.</p>
+  </section>
+  <section class="guide" id="fever" aria-labelledby="fever-t">
+    <h3 id="fever-t">API de Fever (FreshRSS, Miniflux, Selfoss)</h3>
+    <h4>En tu servidor</h4><ol><li>FreshRSS: usa la misma contraseña de API que para Google Reader (ver FreshRSS).</li><li>Miniflux: en «Ajustes» → «Integraciones» → «Fever», actívala y ponle un usuario y una contraseña.</li></ol>
+    <h4>En Kozue</h4><ol><li>«Servicio»: API de Fever.</li><li>«URL del servidor»: en FreshRSS, la dirección terminada en <code dir="ltr">/api/fever.php</code>; en Miniflux, en <code dir="ltr">/fever/</code>.</li><li>«Usuario o correo» y «Contraseña»: los de la API de Fever.</li></ol>
+    <p class="note">Fever solo deja leer y marcar: las fuentes se añaden y se borran en el servidor, y no se puede importar un OPML desde Kozue. Si tu servidor tiene otra API, mejor esa.</p>
+  </section>
+  <h2 id="trouble">Si no conecta</h2>
+  <p>Kozue te dice qué ha pasado y qué hacer. Lo más frecuente:</p>
+  <ul><li><strong>Contraseña no válida:</strong> en FreshRSS va la contraseña de API, no la de la web; en Nextcloud, mejor una contraseña de aplicación (obligatoria si usas la verificación en dos pasos).</li><li><strong>«Esa dirección no es la de…»:</strong> revisa el final de la dirección (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>). En Miniflux, sin <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> Kozue solo usa <code dir="ltr">http://</code> dentro de tu red de casa o de Tailscale. En Internet, la dirección tiene que ser <code dir="ltr">https://</code>.</li><li><strong>Certificado no válido:</strong> caducado, autofirmado o de otro nombre. Kozue no envía tu contraseña así.</li><li><strong>Tailscale o una VPN:</strong> si tu servidor está en Tailscale, comprueba que Tailscale está conectado. Con una VPN como NordVPN, pon Kozue y Tailscale en su «split tunneling».</li></ul>
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <h3 id="faq-1">¿Kozue es gratis?</h3>
+  <p>Sí. Gratis en la Microsoft Store y en GitHub, sin anuncios ni compras dentro de la app.</p>
+  <h3 id="faq-2">¿Necesito una cuenta o un servidor?</h3>
+  <p>No. Con «Sin servidor», Kozue descarga los feeds en tu PC. Si ya usas un servicio de feeds, conéctalo y leerás lo mismo que en el móvil.</p>
+  <h3 id="faq-3">¿Se sincroniza con el móvil o con otros PC?</h3>
+  <p>Con un servicio, sí: lo leído, los favoritos y las fuentes están en el servidor, así que cualquier app conectada a esa cuenta ve lo mismo. Sin servidor, todo se queda en este PC.</p>
+  <h3 id="faq-4">¿Qué datos recoge Kozue?</h3>
+  <p>Ninguno. No hay estadísticas ni telemetría, y Kozue no envía nada por su cuenta. Los errores se apuntan solo en tu PC, y se mandan únicamente si tú pulsas «Enviar a GitHub…». Más en la <a href="/es/privacy.html">política de privacidad</a>.</p>
+  <h3 id="faq-5">¿Dónde se guardan mis contraseñas?</h3>
+  <p>En tu PC, cifradas por Windows. No salen de él, ni siquiera en la copia de los ajustes.</p>
+  <h3 id="faq-6">¿Cómo me traigo mis suscripciones de otro lector?</h3>
+  <p>Exporta un archivo OPML en tu lector anterior. En Kozue, impórtalo al terminar el asistente, o más tarde en «Ajustes» → «Datos» → «Suscripciones (OPML)» → «Importar…».</p>
+  <h3 id="faq-7">¿Funciona sin conexión?</h3>
+  <p>Sí. Con un servicio, Kozue guarda en el PC hasta 1000 artículos sin leer y todos los favoritos, y lo que marques sin conexión se envía solo cuando vuelve la red. Sin servidor, todo está ya en tu PC.</p>
+  <h3 id="faq-8">¿Cómo paso Kozue a otro PC?</h3>
+  <p>En «Ajustes» → «Datos» → «Ajustes de Kozue», pulsa «Exportar…» y, en el otro PC, «Importar…». Las contraseñas no viajan en el archivo: Kozue te las pedirá. Con un servicio, tus fuentes ya están en el servidor; sin servidor, expórtalas también como OPML.</p>
+  <h3 id="faq-9">¿Qué diferencia hay entre la versión de la Store y la de GitHub?</h3>
+  <p>Es el mismo Kozue. La de la Store está firmada por Microsoft y se actualiza sola. La de GitHub se actualiza descargando la versión nueva. Pueden estar instaladas a la vez: cada una guarda sus datos aparte.</p>
+  <h3 id="faq-10">Windows dice que el instalador no es reconocido. ¿Es seguro?</h3>
+  <p>El instalador de GitHub aún no está firmado, y Windows avisa con las apps nuevas sin firma. Pulsa «Más información» → «Ejecutar de todas formas». Si prefieres evitar el aviso, instala Kozue desde la Microsoft Store.</p>
+  <h3 id="faq-11">¿Tiene atajos de teclado?</h3>
+  <p>Muchos: <code dir="ltr">j</code> y <code dir="ltr">k</code> para pasar de artículo, Espacio para avanzar, <code dir="ltr">m</code> para leído o no leído, <code dir="ltr">t</code> para el texto completo… Pulsa <code dir="ltr">?</code> en Kozue para verlos todos.</p>
+  <h3 id="faq-12">¿Puedo cambiar el idioma?</h3>
+  <p>Sí, en «Ajustes» → «Apariencia» → «Idioma». Kozue está en 13 idiomas; en «Automático» usa el de Windows.</p>
+  <h3 id="faq-13">¿Qué necesito para usarlo?</h3>
+  <p>Windows 10 (1809) o posterior, de 64 bits.</p>
+  <h3 id="faq-14">He encontrado un error o tengo una idea. ¿Dónde lo cuento?</h3>
+  <p>En <a href="https://github.com/kozue-app/kozue/issues">GitHub</a>, o escribiendo a hello@kozue.app. Si Kozue ha tenido un error, «Ajustes» → «Diagnóstico» → «Enviar a GitHub…» prepara el informe, sin tus direcciones ni contraseñas, y lo revisas antes de enviarlo.</p>
+  </article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yukio Mizuta</span>
+    <a href="/es/help.html">Ayuda</a>
+    <a href="/es/changelog.html">Novedades</a>
+    <a href="/es/privacy.html">Privacidad</a>
+    <a href="/es/eula.html">Licencia de uso</a>
+    <a href="/impressum.html">Aviso legal</a>
+    <a href="https://github.com/kozue-app/kozue/issues">Informar de un error</a>
+    <span>Contacto: <span class="mail">hello@kozue.app</span></span>
+    <nav class="langs" aria-label="Idioma"><a href="/es/help.html" lang="es" hreflang="es">Español</a><a href="/en/help.html" lang="en" hreflang="en">English</a><a href="/de/help.html" lang="de" hreflang="de">Deutsch</a><a href="/fr/help.html" lang="fr" hreflang="fr">Français</a><a href="/it/help.html" lang="it" hreflang="it">Italiano</a><a href="/pt/help.html" lang="pt" hreflang="pt">Português</a><a href="/ar/help.html" lang="ar" hreflang="ar">العربية</a><a href="/zh-Hant/help.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="/zh-Hans/help.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/ja/help.html" lang="ja" hreflang="ja">日本語</a><a href="/ko/help.html" lang="ko" hreflang="ko">한국어</a><a href="/ru/help.html" lang="ru" hreflang="ru">Русский</a><a href="/hi/help.html" lang="hi" hreflang="hi">हिन्दी</a></nav>
+  </div>
+</footer>
+<script>
+  // Al elegir idioma: se recuerda (solo en este navegador) y se va a esa versión.
+  document.getElementById('lang').addEventListener('change', (ev) => {
+    const l = ev.target.value;
+    try { localStorage.setItem('kozue-web-lang', l); } catch {}
+    location.href = ev.target.dataset.path.replace('{l}', l);
+  });
+  document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kozue-web-lang', a.lang); } catch {} }));
+  const copy = document.getElementById('copy');
+  if (copy) copy.addEventListener('click', async () => {
+    const code = document.getElementById('winget');
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = copy.dataset.selected; }
+    setTimeout(() => { copy.textContent = copy.dataset.label; }, 1800);
+  });
+</script>
+</body>
+</html>
