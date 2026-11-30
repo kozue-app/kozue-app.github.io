@@ -1,6 +1,6 @@
 # Kozue Privacy Policy
 
-Last updated: November 22, 2026
+Last updated: November 30, 2026
 
 [Español](PRIVACY.es.md)
 
@@ -36,8 +36,10 @@ Kozue only connects to what you choose to use:
 - **Your feed service** (Miniflux, Feedbin, Inoreader, Nextcloud News or another), with your credentials, to read and mark your articles. If you use Kozue's sync, your tags, saved links, filters and channels are stored on that same service. That service handles your data under its own policy.
 - **The websites and feeds you subscribe to**: without a server, Kozue downloads feeds and site icons directly. When you ask for an article's full text, it downloads the article's page.
 - **What articles contain**: images, audio, video and embedded content (for example, YouTube videos, which Kozue loads from `youtube-nocookie.com`) load from their servers when you open the article.
-- **YouTube and Twitch**, if you add channels to Live or a YouTube address: Kozue checks their sites to see what is live and to find a channel's feed.
+- **YouTube and Twitch**, if you add channels to Live, a YouTube address or a Twitch channel as a source: Kozue checks their sites to see what is live, to find a channel's feed and to fetch a Twitch channel's videos.
+- **Nostr relays**, if you follow a Nostr author without a server: Kozue asks public relays (such as `relay.damus.io`, `nos.lol`, `relay.primal.net` and `nostr.mom`), the ones the author announces and the ones that keep that list (such as `purplepag.es`) for their articles and profile. They receive the public key of the author you follow.
 - **Radio stations and podcasts** you listen to.
+- **Radio Browser** (`radio-browser.info`, an open directory of radio stations), only if you add a station by its website address and the stream isn't on the page: Kozue sends it the station's name to look up its stream.
 - **Optional services you set up yourself** (Live and Nostr): Kozue requests what you need through the address you enter.
 
 In all these connections, the receiving server sees your IP address and the usual data of a web request, as with any browser. Kozue adds no identifiers of its own.
