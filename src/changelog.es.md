@@ -2,6 +2,12 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.40.0 · 1 dic 2026
+
+### Añadido
+- Actualizaciones automáticas: Kozue instalado con `Kozue-Setup` busca versiones nuevas al abrirse y cada 6 horas, las descarga en segundo plano y las instala al cerrarse (o al pulsar «Reiniciar ahora» en el aviso). La versión portable solo avisa y lleva a la descarga; la de la Microsoft Store la sigue actualizando la Store. Se puede desactivar en Ajustes → Datos → «Buscar actualizaciones», donde también está el estado y «Buscar ahora».
+- La política de privacidad cuenta la consulta a GitHub para buscar actualizaciones.
+
 ## 0.39.0 · 30 nov 2026
 
 ### Cambiado
