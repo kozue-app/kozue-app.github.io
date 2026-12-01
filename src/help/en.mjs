@@ -133,6 +133,18 @@ export default {
     '**Invalid certificate:** expired, self-signed or issued for another name. Kozue won\'t send your password that way.',
     '**Tailscale or a VPN:** if your server is on Tailscale, check that Tailscale is connected. With a VPN such as NordVPN, add Kozue and Tailscale to its split tunneling.',
   ],
+  youtubeH: "YouTube live streams: the API key",
+  youtube: {
+    p: "Kozue can tell you when your YouTube channels go live. For that it needs a YouTube API key, which is free and yours: Kozue doesn't read YouTube's pages, because its terms don't allow it. Without a key, the YouTube channels you add to Live are shortcuts to their page.",
+    steps: [
+      "Go to [Google Cloud Console](https://console.cloud.google.com/) with your Google account and create a project (for example, “Kozue”). No card is needed.",
+      "In “APIs & Services” → “Library”, search for **YouTube Data API v3** and click “Enable”.",
+      "In “APIs & Services” → “Credentials”, click “Create credentials” → “API key” and copy the key.",
+      "Recommended: on that key, “API restrictions” → “Restrict key”, and pick only YouTube Data API v3.",
+      "In Kozue: “Settings” → “Reading” → “YouTube API key”. Paste the key and click “Save key”.",
+    ],
+    note: "Google gives 10,000 units a day per project, and Kozue spends one for every 50 videos it looks up: with 100 channels, about 4,000 a day. Kozue looks at each channel's latest 15 videos, so it may miss a non-stop stream that started months ago. With the key you can also add channels by their @handle; without it, use the channel ID (on YouTube, “Share channel” → “Copy channel ID”). The key is stored encrypted on your PC and is only sent to Google.",
+  },
   faqH: 'Frequently asked questions',
   faq: [
     ['Is Kozue free?', 'Yes. Free on the Microsoft Store and on GitHub, with no ads and no in-app purchases.'],

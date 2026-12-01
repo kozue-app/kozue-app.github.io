@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">ربط خدمتك</a><ul><li><a href="#local">بلا خادم</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader وBazQux وغيرها بواجهة Google Reader</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">واجهة Fever (FreshRSS وMiniflux وSelfoss)</a></li></ul></li>
       <li><a href="#trouble">إذا لم يتصل</a></li>
+      <li><a href="#youtube">البث المباشر على YouTube: مفتاح الـ API</a></li>
       <li><a href="#faq">الأسئلة الشائعة</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">إذا لم يتصل</h2>
   <p>يخبرك Kozue بما حدث وما عليك فعله. أكثر الحالات شيوعًا:</p>
   <ul><li><strong>كلمة مرور غير صالحة:</strong> يحتاج FreshRSS إلى كلمة مرور API لا كلمة مرور الموقع؛ وفي Nextcloud الأفضل كلمة مرور للتطبيق (وهي إلزامية إن كنت تستخدم التحقق بخطوتين).</li><li><strong>«هذا العنوان ليس عنوان…»:</strong> راجع نهاية العنوان (<code dir="ltr">/api/greader.php</code>، <code dir="ltr">/api/fever.php</code>، <code dir="ltr">/fever/</code>). وفي Miniflux بدون <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> لا يستخدم Kozue <code dir="ltr">http://</code> إلا داخل شبكتك المنزلية أو Tailscale. على الإنترنت يجب أن يكون العنوان <code dir="ltr">https://</code>.</li><li><strong>شهادة غير صالحة:</strong> منتهية الصلاحية أو موقّعة ذاتيًا أو لاسم آخر. لا يرسل Kozue كلمة مرورك بهذه الحال.</li><li><strong>Tailscale أو VPN:</strong> إن كان خادمك على Tailscale، فتأكد من أن Tailscale متصل. ومع VPN مثل NordVPN، أضف Kozue وTailscale إلى «split tunneling» فيه.</li></ul>
+  <h2 id="youtube">البث المباشر على YouTube: مفتاح الـ API</h2>
+  <p>يستطيع Kozue أن ينبهك عندما تبدأ قنواتك على YouTube بثًا مباشرًا. ولذلك يحتاج إلى مفتاح YouTube API، مجاني وخاص بك: Kozue لا يقرأ صفحات YouTube لأن شروطه لا تسمح بذلك. بدون مفتاح، تكون قنوات YouTube التي تضيفها إلى البث المباشر اختصارات إلى صفحاتها.</p>
+  <ol><li>ادخل إلى <a href="https://console.cloud.google.com/">Google Cloud Console</a> بحساب Google وأنشئ مشروعًا (مثلًا «Kozue»). لا حاجة إلى بطاقة.</li><li>في «APIs &amp; Services» ← «Library» ابحث عن <strong>YouTube Data API v3</strong> واضغط «Enable».</li><li>في «APIs &amp; Services» ← «Credentials» اضغط «Create credentials» ← «API key» وانسخ المفتاح.</li><li>يُنصح به: في المفتاح، «API restrictions» ← «Restrict key» واختر YouTube Data API v3 وحدها.</li><li>في Kozue: «الإعدادات» ← «القراءة» ← «مفتاح YouTube API». الصق المفتاح واضغط «حفظ المفتاح».</li></ol>
+  <p class="note">تمنح Google عشرة آلاف وحدة يوميًا لكل مشروع، ويستهلك Kozue وحدة واحدة لكل 50 فيديو يتحقق منها: مع 100 قناة، نحو 4000 يوميًا. يتحقق Kozue من آخر 15 فيديو في كل قناة، لذا قد يفوته بث متواصل بدأ قبل أشهر. بالمفتاح يمكنك أيضًا إضافة القنوات باسمها @؛ وبدونه استخدم معرّف القناة (في YouTube: «مشاركة القناة» ← «نسخ معرّف القناة»). يُحفظ المفتاح مشفّرًا على جهازك ولا يُرسل إلا إلى Google. قد تختلف أسماء القوائم في وحدة التحكم حسب اللغة.</p>
   <h2 id="faq">الأسئلة الشائعة</h2>
   <h3 id="faq-1">هل Kozue مجاني؟</h3>
   <p>نعم. مجاني في Microsoft Store وعلى GitHub، بلا إعلانات ولا مشتريات داخل التطبيق.</p>

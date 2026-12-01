@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">अपनी सेवा जोड़ें</a><ul><li><a href="#local">बिना सर्वर</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux और Google Reader API वाली दूसरी सेवाएँ</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
       <li><a href="#trouble">अगर कनेक्ट न हो</a></li>
+      <li><a href="#youtube">YouTube लाइव: API कुंजी</a></li>
       <li><a href="#faq">अक्सर पूछे जाने वाले सवाल</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">अगर कनेक्ट न हो</h2>
   <p>Kozue बताता है कि क्या हुआ और क्या करना है। सबसे आम मामले:</p>
   <ul><li><strong>पासवर्ड मान्य नहीं:</strong> FreshRSS को API पासवर्ड चाहिए, वेब वाला नहीं; Nextcloud के लिए ऐप पासवर्ड बेहतर है (दो-चरणीय सत्यापन इस्तेमाल करते हों तो ज़रूरी)।</li><li><strong>“यह पता … का नहीं है”:</strong> पते का अंत जाँचें (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>)। Miniflux में <code dir="ltr">/v1</code> के बिना।</li><li><strong><code dir="ltr">http://</code>:</strong> Kozue <code dir="ltr">http://</code> सिर्फ़ आपके घर के नेटवर्क या Tailscale के भीतर इस्तेमाल करता है। इंटरनेट पर पता <code dir="ltr">https://</code> होना चाहिए।</li><li><strong>प्रमाणपत्र मान्य नहीं:</strong> समय-सीमा ख़त्म, ख़ुद हस्ताक्षरित या किसी दूसरे नाम का। ऐसे में Kozue आपका पासवर्ड नहीं भेजता।</li><li><strong>Tailscale या VPN:</strong> अगर आपका सर्वर Tailscale पर है, तो जाँचें कि Tailscale कनेक्ट है। NordVPN जैसे VPN के साथ, Kozue और Tailscale को उसकी स्प्लिट टनलिंग में जोड़ें।</li></ul>
+  <h2 id="youtube">YouTube लाइव: API कुंजी</h2>
+  <p>आपके YouTube चैनल लाइव होने पर Kozue आपको बता सकता है। इसके लिए YouTube API कुंजी चाहिए, जो मुफ़्त है और आपकी अपनी है: Kozue YouTube के पेज नहीं पढ़ता, क्योंकि उसकी शर्तें इसकी अनुमति नहीं देतीं। कुंजी के बिना, लाइव में जोड़े गए YouTube चैनल उनके पेज के शॉर्टकट होते हैं।</p>
+  <ol><li>अपने Google खाते से <a href="https://console.cloud.google.com/">Google Cloud Console</a> में जाएँ और एक प्रोजेक्ट बनाएँ (जैसे «Kozue»)। कार्ड की ज़रूरत नहीं है।</li><li>«APIs &amp; Services» → «Library» में <strong>YouTube Data API v3</strong> खोजें और «Enable» दबाएँ।</li><li>«APIs &amp; Services» → «Credentials» में «Create credentials» → «API key» दबाएँ और कुंजी कॉपी करें।</li><li>सुझाव: उस कुंजी में «API restrictions» → «Restrict key» चुनें और सिर्फ़ YouTube Data API v3 रखें।</li><li>Kozue में: «सेटिंग» → «पढ़ना» → «YouTube API कुंजी»। कुंजी चिपकाएँ और «कुंजी सहेजें» दबाएँ।</li></ol>
+  <p class="note">Google हर प्रोजेक्ट को रोज़ 10,000 यूनिट देता है, और Kozue हर 50 वीडियो जाँचने पर एक यूनिट खर्च करता है: 100 चैनलों के साथ, रोज़ लगभग 4,000। Kozue हर चैनल के आख़िरी 15 वीडियो देखता है, इसलिए महीनों पहले शुरू हुई लगातार चलने वाली लाइव स्ट्रीम छूट सकती है। कुंजी होने पर आप चैनल उनके @नाम से भी जोड़ सकते हैं; उसके बिना चैनल ID इस्तेमाल करें (YouTube पर «चैनल शेयर करें» → «चैनल आईडी कॉपी करें»)। कुंजी आपके PC पर एन्क्रिप्ट करके रखी जाती है और सिर्फ़ Google को भेजी जाती है। कंसोल के मेन्यू के नाम भाषा के हिसाब से अलग हो सकते हैं।</p>
   <h2 id="faq">अक्सर पूछे जाने वाले सवाल</h2>
   <h3 id="faq-1">क्या Kozue मुफ़्त है?</h3>
   <p>हाँ। Microsoft Store और GitHub पर मुफ़्त, बिना विज्ञापन और बिना इन-ऐप ख़रीदारी के।</p>

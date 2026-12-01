@@ -134,6 +134,18 @@ export default {
     '**Certificado no válido:** caducado, autofirmado o de otro nombre. Kozue no envía tu contraseña así.',
     '**Tailscale o una VPN:** si tu servidor está en Tailscale, comprueba que Tailscale está conectado. Con una VPN como NordVPN, pon Kozue y Tailscale en su «split tunneling».',
   ],
+  youtubeH: "Directos de YouTube: la clave de la API",
+  youtube: {
+    p: "Kozue puede avisarte cuando tus canales de YouTube empiezan un directo. Para eso necesita una clave de la API de YouTube, gratis y tuya: Kozue no lee las páginas de YouTube, porque sus condiciones no lo permiten. Sin clave, los canales de YouTube que añades a Directos son accesos directos a su página.",
+    steps: [
+      "Entra en [Google Cloud Console](https://console.cloud.google.com/) con tu cuenta de Google y crea un proyecto (por ejemplo, «Kozue»). No hace falta poner una tarjeta.",
+      "En «APIs y servicios» → «Biblioteca», busca **YouTube Data API v3** y pulsa «Habilitar».",
+      "En «APIs y servicios» → «Credenciales», pulsa «Crear credenciales» → «Clave de API» y copia la clave.",
+      "Recomendado: en esa clave, «Restricciones de API» → «Restringir clave», y elige solo YouTube Data API v3.",
+      "En Kozue: «Ajustes» → «Lectura» → «Clave de la API de YouTube». Pega la clave y pulsa «Guardar la clave».",
+    ],
+    note: "Google da 10.000 unidades al día por proyecto, y Kozue gasta una por cada 50 vídeos que consulta: con 100 canales, unas 4.000 al día. Kozue mira los últimos 15 vídeos de cada canal, así que puede no ver un directo continuo que empezó hace meses. Con la clave también puedes añadir canales por su @nombre; sin ella, usa el ID del canal (en YouTube, «Compartir canal» → «Copiar ID del canal»). La clave se guarda cifrada en tu PC y solo se envía a Google.",
+  },
   faqH: 'Preguntas frecuentes',
   faq: [
     ['¿Kozue es gratis?', 'Sí. Gratis en la Microsoft Store y en GitHub, sin anuncios ni compras dentro de la app.'],

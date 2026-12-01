@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">連線你的服務</a><ul><li><a href="#local">不需伺服器</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader、BazQux 和其他支援 Google Reader API 的服務</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API（FreshRSS、Miniflux、Selfoss）</a></li></ul></li>
       <li><a href="#trouble">無法連線時</a></li>
+      <li><a href="#youtube">YouTube 直播：API 金鑰</a></li>
       <li><a href="#faq">常見問題</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">無法連線時</h2>
   <p>Kozue 會告訴你發生了什麼、該怎麼做。最常見的情況：</p>
   <ul><li><strong>密碼無效：</strong>FreshRSS 要用 API 密碼，不是網頁登入密碼；Nextcloud 最好用應用程式密碼（如果你啟用了兩步驟驗證，就一定要用）。</li><li><strong>「這個網址不是……」：</strong>檢查網址的結尾（<code dir="ltr">/api/greader.php</code>、<code dir="ltr">/api/fever.php</code>、<code dir="ltr">/fever/</code>）。Miniflux 不要加 <code dir="ltr">/v1</code>。</li><li><strong><code dir="ltr">http://</code>：</strong>Kozue 只在你的家用網路或 Tailscale 內使用 <code dir="ltr">http://</code>。在網際網路上，網址必須是 <code dir="ltr">https://</code>。</li><li><strong>憑證無效：</strong>已過期、自行簽署或屬於其他名稱。這種情況下 Kozue 不會送出你的密碼。</li><li><strong>Tailscale 或 VPN：</strong>如果你的伺服器在 Tailscale 上，請確認 Tailscale 已連線。使用 NordVPN 等 VPN 時，請把 Kozue 和 Tailscale 加入它的分割通道（split tunneling）。</li></ul>
+  <h2 id="youtube">YouTube 直播：API 金鑰</h2>
+  <p>你的 YouTube 頻道開始直播時，Kozue 可以通知你。為此需要一把 YouTube API 金鑰，免費且屬於你自己：YouTube 的條款不允許，所以 Kozue 不會讀取 YouTube 的網頁。沒有金鑰時，你加入「直播」的 YouTube 頻道只是通往其頁面的捷徑。</p>
+  <ol><li>用你的 Google 帳戶登入 <a href="https://console.cloud.google.com/">Google Cloud Console</a>，建立一個專案（例如「Kozue」）。不需要綁定信用卡。</li><li>在「API 和服務」→「程式庫」搜尋 <strong>YouTube Data API v3</strong>，然後按「啟用」。</li><li>在「API 和服務」→「憑證」按「建立憑證」→「API 金鑰」，複製金鑰。</li><li>建議：在該金鑰的「API 限制」→「限制金鑰」中，只選擇 YouTube Data API v3。</li><li>在 Kozue：「設定」→「閱讀」→「YouTube API 金鑰」，貼上金鑰後按「儲存金鑰」。</li></ol>
+  <p class="note">Google 每個專案每天提供 10,000 個單位，Kozue 每查詢 50 部影片用掉 1 個：100 個頻道每天約 4,000 個。Kozue 只看每個頻道最新的 15 部影片，所以可能看不到幾個月前開始的全天候直播。有金鑰時也能用 @帳號代碼加入頻道；沒有金鑰時請使用頻道 ID（YouTube 的「分享頻道」→「複製頻道 ID」）。金鑰會加密儲存在你的電腦上，只會傳送給 Google。主控台的選單名稱可能因語言而不同。</p>
   <h2 id="faq">常見問題</h2>
   <h3 id="faq-1">Kozue 是免費的嗎？</h3>
   <p>是的。在 Microsoft Store 和 GitHub 上都免費，沒有廣告，也沒有 App 內購買。</p>

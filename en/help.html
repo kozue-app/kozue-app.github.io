@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">Connect your service</a><ul><li><a href="#local">No server</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux and others with the Google Reader API</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
       <li><a href="#trouble">If it won't connect</a></li>
+      <li><a href="#youtube">YouTube live streams: the API key</a></li>
       <li><a href="#faq">Frequently asked questions</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">If it won't connect</h2>
   <p>Kozue tells you what happened and what to do. The most common cases:</p>
   <ul><li><strong>Invalid password:</strong> FreshRSS needs the API password, not the web one; for Nextcloud, an app password is best (and required if you use two-step verification).</li><li><strong>“That address isn't…”:</strong> check the end of the address (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>). For Miniflux, without <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> Kozue only uses <code dir="ltr">http://</code> inside your home network or Tailscale. On the internet, the address must be <code dir="ltr">https://</code>.</li><li><strong>Invalid certificate:</strong> expired, self-signed or issued for another name. Kozue won't send your password that way.</li><li><strong>Tailscale or a VPN:</strong> if your server is on Tailscale, check that Tailscale is connected. With a VPN such as NordVPN, add Kozue and Tailscale to its split tunneling.</li></ul>
+  <h2 id="youtube">YouTube live streams: the API key</h2>
+  <p>Kozue can tell you when your YouTube channels go live. For that it needs a YouTube API key, which is free and yours: Kozue doesn't read YouTube's pages, because its terms don't allow it. Without a key, the YouTube channels you add to Live are shortcuts to their page.</p>
+  <ol><li>Go to <a href="https://console.cloud.google.com/">Google Cloud Console</a> with your Google account and create a project (for example, “Kozue”). No card is needed.</li><li>In “APIs &amp; Services” → “Library”, search for <strong>YouTube Data API v3</strong> and click “Enable”.</li><li>In “APIs &amp; Services” → “Credentials”, click “Create credentials” → “API key” and copy the key.</li><li>Recommended: on that key, “API restrictions” → “Restrict key”, and pick only YouTube Data API v3.</li><li>In Kozue: “Settings” → “Reading” → “YouTube API key”. Paste the key and click “Save key”.</li></ol>
+  <p class="note">Google gives 10,000 units a day per project, and Kozue spends one for every 50 videos it looks up: with 100 channels, about 4,000 a day. Kozue looks at each channel's latest 15 videos, so it may miss a non-stop stream that started months ago. With the key you can also add channels by their @handle; without it, use the channel ID (on YouTube, “Share channel” → “Copy channel ID”). The key is stored encrypted on your PC and is only sent to Google.</p>
   <h2 id="faq">Frequently asked questions</h2>
   <h3 id="faq-1">Is Kozue free?</h3>
   <p>Yes. Free on the Microsoft Store and on GitHub, with no ads and no in-app purchases.</p>

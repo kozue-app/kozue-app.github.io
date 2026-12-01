@@ -133,6 +133,18 @@ export default {
     '**Certificat non valide :** expiré, auto-signé ou émis pour un autre nom. Kozue n’envoie pas votre mot de passe dans ces conditions.',
     '**Tailscale ou un VPN :** si votre serveur est sur Tailscale, vérifiez que Tailscale est connecté. Avec un VPN comme NordVPN, ajoutez Kozue et Tailscale à son split tunneling.',
   ],
+  youtubeH: "Directs YouTube : la clé de l'API",
+  youtube: {
+    p: "Kozue peut vous prévenir quand vos chaînes YouTube passent en direct. Il lui faut pour cela une clé de l'API YouTube, gratuite et à vous : Kozue ne lit pas les pages de YouTube, car ses conditions ne le permettent pas. Sans clé, les chaînes YouTube que vous ajoutez à En direct sont des raccourcis vers leur page.",
+    steps: [
+      "Connectez-vous à la [Google Cloud Console](https://console.cloud.google.com/) avec votre compte Google et créez un projet (par exemple « Kozue »). Aucune carte n'est nécessaire.",
+      "Dans « API et services » → « Bibliothèque », cherchez **YouTube Data API v3** et cliquez sur « Activer ».",
+      "Dans « API et services » → « Identifiants », cliquez sur « Créer des identifiants » → « Clé API » et copiez la clé.",
+      "Conseillé : sur cette clé, « Restrictions relatives aux API » → « Restreindre la clé », et choisissez seulement YouTube Data API v3.",
+      "Dans Kozue : « Réglages » → « Lecture » → « Clé de l'API YouTube ». Collez la clé et cliquez sur « Enregistrer la clé ».",
+    ],
+    note: "Google accorde 10 000 unités par jour et par projet, et Kozue en dépense une pour 50 vidéos consultées : avec 100 chaînes, environ 4 000 par jour. Kozue regarde les 15 dernières vidéos de chaque chaîne ; il peut donc manquer un direct continu commencé il y a des mois. Avec la clé, vous pouvez aussi ajouter des chaînes par leur @nom ; sans elle, utilisez l'ID de la chaîne (sur YouTube, « Partager la chaîne » → « Copier l'ID de la chaîne »). La clé est enregistrée chiffrée sur votre PC et n'est envoyée qu'à Google. Les noms des menus de la console peuvent varier selon la langue.",
+  },
   faqH: 'Questions fréquentes',
   faq: [
     ['Kozue est-il gratuit ?', 'Oui. Gratuit dans le Microsoft Store et sur GitHub, sans publicité ni achats intégrés.'],

@@ -133,6 +133,18 @@ export default {
     '**憑證無效：**已過期、自行簽署或屬於其他名稱。這種情況下 Kozue 不會送出你的密碼。',
     '**Tailscale 或 VPN：**如果你的伺服器在 Tailscale 上，請確認 Tailscale 已連線。使用 NordVPN 等 VPN 時，請把 Kozue 和 Tailscale 加入它的分割通道（split tunneling）。',
   ],
+  youtubeH: "YouTube 直播：API 金鑰",
+  youtube: {
+    p: "你的 YouTube 頻道開始直播時，Kozue 可以通知你。為此需要一把 YouTube API 金鑰，免費且屬於你自己：YouTube 的條款不允許，所以 Kozue 不會讀取 YouTube 的網頁。沒有金鑰時，你加入「直播」的 YouTube 頻道只是通往其頁面的捷徑。",
+    steps: [
+      "用你的 Google 帳戶登入 [Google Cloud Console](https://console.cloud.google.com/)，建立一個專案（例如「Kozue」）。不需要綁定信用卡。",
+      "在「API 和服務」→「程式庫」搜尋 **YouTube Data API v3**，然後按「啟用」。",
+      "在「API 和服務」→「憑證」按「建立憑證」→「API 金鑰」，複製金鑰。",
+      "建議：在該金鑰的「API 限制」→「限制金鑰」中，只選擇 YouTube Data API v3。",
+      "在 Kozue：「設定」→「閱讀」→「YouTube API 金鑰」，貼上金鑰後按「儲存金鑰」。",
+    ],
+    note: "Google 每個專案每天提供 10,000 個單位，Kozue 每查詢 50 部影片用掉 1 個：100 個頻道每天約 4,000 個。Kozue 只看每個頻道最新的 15 部影片，所以可能看不到幾個月前開始的全天候直播。有金鑰時也能用 @帳號代碼加入頻道；沒有金鑰時請使用頻道 ID（YouTube 的「分享頻道」→「複製頻道 ID」）。金鑰會加密儲存在你的電腦上，只會傳送給 Google。主控台的選單名稱可能因語言而不同。",
+  },
   faqH: '常見問題',
   faq: [
     ['Kozue 是免費的嗎？', '是的。在 Microsoft Store 和 GitHub 上都免費，沒有廣告，也沒有 App 內購買。'],

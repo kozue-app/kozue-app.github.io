@@ -133,6 +133,18 @@ export default {
     '**Certificato non valido:** scaduto, autofirmato o di un altro nome. Così Kozue non invia la tua password.',
     '**Tailscale o una VPN:** se il tuo server è su Tailscale, controlla che Tailscale sia connesso. Con una VPN come NordVPN, metti Kozue e Tailscale nel suo split tunneling.',
   ],
+  youtubeH: "Dirette di YouTube: la chiave dell'API",
+  youtube: {
+    p: "Kozue può avvisarti quando i tuoi canali YouTube vanno in diretta. Per farlo serve una chiave dell'API di YouTube, gratuita e tua: Kozue non legge le pagine di YouTube, perché i suoi termini non lo permettono. Senza chiave, i canali YouTube che aggiungi a Dirette sono collegamenti alla loro pagina.",
+    steps: [
+      "Accedi alla [Google Cloud Console](https://console.cloud.google.com/) con il tuo account Google e crea un progetto (per esempio «Kozue»). Non serve una carta.",
+      "In «API e servizi» → «Libreria», cerca **YouTube Data API v3** e fai clic su «Abilita».",
+      "In «API e servizi» → «Credenziali», fai clic su «Crea credenziali» → «Chiave API» e copia la chiave.",
+      "Consigliato: sulla chiave, «Restrizioni API» → «Limita chiave», e scegli solo YouTube Data API v3.",
+      "In Kozue: «Impostazioni» → «Lettura» → «Chiave dell'API di YouTube». Incolla la chiave e fai clic su «Salva la chiave».",
+    ],
+    note: "Google dà 10.000 unità al giorno per progetto, e Kozue ne usa una ogni 50 video che controlla: con 100 canali, circa 4.000 al giorno. Kozue guarda gli ultimi 15 video di ogni canale, quindi può non vedere una diretta continua iniziata mesi fa. Con la chiave puoi anche aggiungere canali con il loro @nome; senza, usa l'ID del canale (su YouTube, «Condividi canale» → «Copia ID canale»). La chiave è salvata cifrata sul tuo PC e viene inviata solo a Google. I nomi dei menu della console possono variare in base alla lingua.",
+  },
   faqH: 'Domande frequenti',
   faq: [
     ['Kozue è gratuito?', 'Sì. Gratuito nel Microsoft Store e su GitHub, senza pubblicità né acquisti in-app.'],

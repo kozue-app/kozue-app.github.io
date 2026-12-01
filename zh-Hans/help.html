@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">连接你的服务</a><ul><li><a href="#local">无需服务器</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader、BazQux 和其他支持 Google Reader API 的服务</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API（FreshRSS、Miniflux、Selfoss）</a></li></ul></li>
       <li><a href="#trouble">连接不上时</a></li>
+      <li><a href="#youtube">YouTube 直播：API 密钥</a></li>
       <li><a href="#faq">常见问题</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">连接不上时</h2>
   <p>Kozue 会告诉你发生了什么、该怎么做。最常见的情况：</p>
   <ul><li><strong>密码无效：</strong>FreshRSS 要用 API 密码，而不是网页登录密码；Nextcloud 最好用应用密码（如果你开启了两步验证，就必须用）。</li><li><strong>“这个地址不是……”：</strong>检查地址的结尾（<code dir="ltr">/api/greader.php</code>、<code dir="ltr">/api/fever.php</code>、<code dir="ltr">/fever/</code>）。Miniflux 不要加 <code dir="ltr">/v1</code>。</li><li><strong><code dir="ltr">http://</code>：</strong>Kozue 只在你的家庭网络或 Tailscale 内使用 <code dir="ltr">http://</code>。在互联网上，地址必须是 <code dir="ltr">https://</code>。</li><li><strong>证书无效：</strong>已过期、自签名或属于其他名称。这种情况下 Kozue 不会发送你的密码。</li><li><strong>Tailscale 或 VPN：</strong>如果你的服务器在 Tailscale 上，请确认 Tailscale 已连接。使用 NordVPN 等 VPN 时，请把 Kozue 和 Tailscale 加入它的分离隧道（split tunneling）。</li></ul>
+  <h2 id="youtube">YouTube 直播：API 密钥</h2>
+  <p>你的 YouTube 频道开始直播时，Kozue 可以通知你。为此需要一个 YouTube API 密钥，免费且属于你自己：YouTube 的条款不允许，所以 Kozue 不会读取 YouTube 的网页。没有密钥时，你添加到“直播”的 YouTube 频道只是通往其页面的快捷方式。</p>
+  <ol><li>用你的 Google 账号登录 <a href="https://console.cloud.google.com/">Google Cloud Console</a>，创建一个项目（例如“Kozue”）。不需要绑定银行卡。</li><li>在“API 和服务”→“库”中搜索 <strong>YouTube Data API v3</strong>，然后点击“启用”。</li><li>在“API 和服务”→“凭据”中点击“创建凭据”→“API 密钥”，复制密钥。</li><li>建议：在该密钥的“API 限制”→“限制密钥”中，只选择 YouTube Data API v3。</li><li>在 Kozue 中：“设置”→“阅读”→“YouTube API 密钥”，粘贴密钥后点击“保存密钥”。</li></ol>
+  <p class="note">Google 每个项目每天提供 10,000 个单位，Kozue 每查询 50 个视频用掉 1 个：100 个频道每天约 4,000 个。Kozue 只看每个频道最新的 15 个视频，所以可能看不到几个月前开始的全天候直播。有密钥时也能用 @账号名添加频道；没有密钥时请使用频道 ID（YouTube 的“分享频道”→“复制频道 ID”）。密钥会加密保存在你的电脑上，只会发送给 Google。控制台的菜单名称可能因语言而不同。</p>
   <h2 id="faq">常见问题</h2>
   <h3 id="faq-1">Kozue 免费吗？</h3>
   <p>免费。在 Microsoft Store 和 GitHub 上都免费，没有广告，也没有应用内购买。</p>

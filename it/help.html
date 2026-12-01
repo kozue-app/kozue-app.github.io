@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">Collegare il tuo servizio</a><ul><li><a href="#local">Senza server</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux e altri con API di Google Reader</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">API di Fever (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
       <li><a href="#trouble">Se non si collega</a></li>
+      <li><a href="#youtube">Dirette di YouTube: la chiave dell'API</a></li>
       <li><a href="#faq">Domande frequenti</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">Se non si collega</h2>
   <p>Kozue ti dice cosa è successo e cosa fare. I casi più frequenti:</p>
   <ul><li><strong>Password non valida:</strong> FreshRSS vuole la password dell’API, non quella del sito; per Nextcloud è meglio una password per le applicazioni (obbligatoria se usi la verifica in due passaggi).</li><li><strong>«Quell’indirizzo non è di…»:</strong> controlla la fine dell’indirizzo (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>). Per Miniflux, senza <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> Kozue usa <code dir="ltr">http://</code> solo nella tua rete di casa o in Tailscale. Su Internet, l’indirizzo deve essere <code dir="ltr">https://</code>.</li><li><strong>Certificato non valido:</strong> scaduto, autofirmato o di un altro nome. Così Kozue non invia la tua password.</li><li><strong>Tailscale o una VPN:</strong> se il tuo server è su Tailscale, controlla che Tailscale sia connesso. Con una VPN come NordVPN, metti Kozue e Tailscale nel suo split tunneling.</li></ul>
+  <h2 id="youtube">Dirette di YouTube: la chiave dell'API</h2>
+  <p>Kozue può avvisarti quando i tuoi canali YouTube vanno in diretta. Per farlo serve una chiave dell'API di YouTube, gratuita e tua: Kozue non legge le pagine di YouTube, perché i suoi termini non lo permettono. Senza chiave, i canali YouTube che aggiungi a Dirette sono collegamenti alla loro pagina.</p>
+  <ol><li>Accedi alla <a href="https://console.cloud.google.com/">Google Cloud Console</a> con il tuo account Google e crea un progetto (per esempio «Kozue»). Non serve una carta.</li><li>In «API e servizi» → «Libreria», cerca <strong>YouTube Data API v3</strong> e fai clic su «Abilita».</li><li>In «API e servizi» → «Credenziali», fai clic su «Crea credenziali» → «Chiave API» e copia la chiave.</li><li>Consigliato: sulla chiave, «Restrizioni API» → «Limita chiave», e scegli solo YouTube Data API v3.</li><li>In Kozue: «Impostazioni» → «Lettura» → «Chiave dell'API di YouTube». Incolla la chiave e fai clic su «Salva la chiave».</li></ol>
+  <p class="note">Google dà 10.000 unità al giorno per progetto, e Kozue ne usa una ogni 50 video che controlla: con 100 canali, circa 4.000 al giorno. Kozue guarda gli ultimi 15 video di ogni canale, quindi può non vedere una diretta continua iniziata mesi fa. Con la chiave puoi anche aggiungere canali con il loro @nome; senza, usa l'ID del canale (su YouTube, «Condividi canale» → «Copia ID canale»). La chiave è salvata cifrata sul tuo PC e viene inviata solo a Google. I nomi dei menu della console possono variare in base alla lingua.</p>
   <h2 id="faq">Domande frequenti</h2>
   <h3 id="faq-1">Kozue è gratuito?</h3>
   <p>Sì. Gratuito nel Microsoft Store e su GitHub, senza pubblicità né acquisti in-app.</p>

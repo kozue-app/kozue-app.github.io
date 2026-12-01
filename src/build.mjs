@@ -291,7 +291,8 @@ function help(l) {
   <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">${esc(h.toc)}</h2>
     <ol>
       <li><a href="#services">${esc(h.guidesH)}</a><ul>${h.guides.map((g) => `<li><a href="#${g.id}">${esc(g.h)}</a></li>`).join('')}</ul></li>
-      <li><a href="#trouble">${esc(h.troubleH)}</a></li>
+      <li><a href="#trouble">${esc(h.troubleH)}</a></li>${h.youtube ? `
+      <li><a href="#youtube">${esc(h.youtubeH)}</a></li>` : ''}
       <li><a href="#faq">${esc(h.faqH)}</a></li>
     </ol>
   </nav>
@@ -300,7 +301,11 @@ function help(l) {
   ${h.guides.map(guide).join('\n  ')}
   <h2 id="trouble">${esc(h.troubleH)}</h2>
   <p>${fill(troubleIntro)}</p>
-  <ul>${troubleItems.map((x) => `<li>${fill(x)}</li>`).join('')}</ul>
+  <ul>${troubleItems.map((x) => `<li>${fill(x)}</li>`).join('')}</ul>${h.youtube ? `
+  <h2 id="youtube">${esc(h.youtubeH)}</h2>
+  <p>${fill(h.youtube.p)}</p>
+  ${ol(h.youtube.steps)}
+  <p class="note">${fill(h.youtube.note)}</p>` : ''}
   <h2 id="faq">${esc(h.faqH)}</h2>
   ${h.faq.map(([q, a], i) => `<h3 id="faq-${i + 1}">${esc(q)}</h3>\n  <p>${fill(a)}</p>`).join('\n  ')}`;
   return head(l, { title: h.title, description: h.description, pathFor, alternates: langs, ogImage: false })

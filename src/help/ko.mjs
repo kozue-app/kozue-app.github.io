@@ -133,6 +133,18 @@ export default {
     '**인증서가 올바르지 않음:** 만료됐거나 자체 서명됐거나 다른 이름의 인증서입니다. 이럴 때 Kozue는 비밀번호를 보내지 않습니다.',
     '**Tailscale이나 VPN:** 서버가 Tailscale에 있다면 Tailscale이 연결돼 있는지 확인하세요. NordVPN 같은 VPN을 쓴다면 Kozue와 Tailscale을 그 VPN의 스플릿 터널링에 추가하세요.',
   ],
+  youtubeH: "YouTube 라이브: API 키",
+  youtube: {
+    p: "Kozue는 YouTube 채널이 라이브를 시작하면 알려 줄 수 있습니다. 이를 위해 무료이며 본인 소유인 YouTube API 키가 필요합니다. YouTube 약관이 허용하지 않기 때문에 Kozue는 YouTube 페이지를 읽지 않습니다. 키가 없으면 라이브에 추가한 YouTube 채널은 해당 페이지로 가는 바로 가기입니다.",
+    steps: [
+      "Google 계정으로 [Google Cloud Console](https://console.cloud.google.com/)에 로그인하고 프로젝트를 만듭니다(예: «Kozue»). 카드는 필요 없습니다.",
+      "«API 및 서비스» → «라이브러리»에서 **YouTube Data API v3**를 검색하고 «사용»을 클릭합니다.",
+      "«API 및 서비스» → «사용자 인증 정보»에서 «사용자 인증 정보 만들기» → «API 키»를 클릭하고 키를 복사합니다.",
+      "권장: 그 키에서 «API 제한사항» → «키 제한»을 선택하고 YouTube Data API v3만 고릅니다.",
+      "Kozue에서: «설정» → «읽기» → «YouTube API 키». 키를 붙여 넣고 «키 저장»을 클릭합니다.",
+    ],
+    note: "Google은 프로젝트마다 하루 10,000단위를 주고, Kozue는 동영상 50개를 확인할 때마다 1단위를 씁니다. 채널 100개면 하루 약 4,000단위입니다. Kozue는 채널마다 최근 동영상 15개를 확인하므로 몇 달 전에 시작한 24시간 라이브는 놓칠 수 있습니다. 키가 있으면 채널을 @핸들로도 추가할 수 있고, 없으면 채널 ID를 쓰세요(YouTube에서 «채널 공유» → «채널 ID 복사»). 키는 PC에 암호화되어 저장되고 Google에만 전송됩니다. 콘솔 메뉴 이름은 언어에 따라 다를 수 있습니다.",
+  },
   faqH: '자주 묻는 질문',
   faq: [
     ['Kozue는 무료인가요?', '네. Microsoft Store와 GitHub에서 무료이며, 광고도 앱 내 구매도 없습니다.'],

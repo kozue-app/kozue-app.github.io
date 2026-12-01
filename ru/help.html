@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">Подключение сервиса</a><ul><li><a href="#local">Без сервера</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux и другие с API Google Reader</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">API Fever (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
       <li><a href="#trouble">Если не подключается</a></li>
+      <li><a href="#youtube">Трансляции YouTube: ключ API</a></li>
       <li><a href="#faq">Частые вопросы</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">Если не подключается</h2>
   <p>Kozue подскажет, что случилось и что делать. Чаще всего:</p>
   <ul><li><strong>Неверный пароль:</strong> FreshRSS нужен пароль API, а не пароль от сайта; для Nextcloud лучше пароль приложения (обязателен, если включена двухэтапная проверка).</li><li><strong>«Это не адрес…»:</strong> проверьте конец адреса (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>). Для Miniflux — без <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> Kozue использует <code dir="ltr">http://</code> только в вашей домашней сети или в Tailscale. В интернете адрес должен начинаться с <code dir="ltr">https://</code>.</li><li><strong>Недействительный сертификат:</strong> просрочен, самоподписан или выдан на другое имя. В таком случае Kozue не отправляет ваш пароль.</li><li><strong>Tailscale или VPN:</strong> если ваш сервер в Tailscale, проверьте, что Tailscale подключён. С VPN вроде NordVPN добавьте Kozue и Tailscale в его раздельное туннелирование (split tunneling).</li></ul>
+  <h2 id="youtube">Трансляции YouTube: ключ API</h2>
+  <p>Kozue может сообщать, когда на ваших каналах YouTube начинается трансляция. Для этого нужен ключ API YouTube — бесплатный и ваш: Kozue не читает страницы YouTube, потому что его условия это запрещают. Без ключа каналы YouTube, которые вы добавляете в «Трансляции», — это ярлыки на их страницы.</p>
+  <ol><li>Войдите в <a href="https://console.cloud.google.com/">Google Cloud Console</a> со своим аккаунтом Google и создайте проект (например, «Kozue»). Карта не нужна.</li><li>В разделе «API и сервисы» → «Библиотека» найдите <strong>YouTube Data API v3</strong> и нажмите «Включить».</li><li>В разделе «API и сервисы» → «Учетные данные» нажмите «Создать учетные данные» → «Ключ API» и скопируйте ключ.</li><li>Рекомендуется: в настройках ключа «Ограничения API» → «Ограничить ключ» и выберите только YouTube Data API v3.</li><li>В Kozue: «Настройки» → «Чтение» → «Ключ API YouTube». Вставьте ключ и нажмите «Сохранить ключ».</li></ol>
+  <p class="note">Google даёт 10 000 единиц в день на проект, а Kozue тратит одну на каждые 50 проверенных видео: при 100 каналах — около 4000 в день. Kozue смотрит последние 15 видео каждого канала, поэтому может пропустить круглосуточную трансляцию, начатую несколько месяцев назад. С ключом можно добавлять каналы и по @имени; без него используйте ID канала (на YouTube: «Поделиться каналом» → «Скопировать идентификатор канала»). Ключ хранится в зашифрованном виде на вашем ПК и отправляется только в Google. Названия меню консоли могут отличаться в зависимости от языка.</p>
   <h2 id="faq">Частые вопросы</h2>
   <h3 id="faq-1">Kozue бесплатный?</h3>
   <p>Да. Бесплатно в Microsoft Store и на GitHub, без рекламы и встроенных покупок.</p>

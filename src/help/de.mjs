@@ -133,6 +133,18 @@ export default {
     '**Ungültiges Zertifikat:** abgelaufen, selbst signiert oder für einen anderen Namen. So schickt Kozue dein Passwort nicht.',
     '**Tailscale oder ein VPN:** Liegt dein Server in Tailscale, prüfe, ob Tailscale verbunden ist. Mit einem VPN wie NordVPN nimm Kozue und Tailscale in dessen Split-Tunneling auf.',
   ],
+  youtubeH: "YouTube-Livestreams: der API-Schlüssel",
+  youtube: {
+    p: "Kozue kann dir melden, wenn deine YouTube-Kanäle live gehen. Dafür braucht es einen YouTube-API-Schlüssel – kostenlos und deiner: Kozue liest keine YouTube-Seiten, weil die Nutzungsbedingungen das nicht erlauben. Ohne Schlüssel sind die YouTube-Kanäle, die du zu Live hinzufügst, Verknüpfungen zu ihrer Seite.",
+    steps: [
+      "Melde dich mit deinem Google-Konto in der [Google Cloud Console](https://console.cloud.google.com/) an und lege ein Projekt an (zum Beispiel „Kozue“). Eine Karte ist nicht nötig.",
+      "Unter „APIs & Dienste“ → „Bibliothek“ nach **YouTube Data API v3** suchen und „Aktivieren“ klicken.",
+      "Unter „APIs & Dienste“ → „Anmeldedaten“ auf „Anmeldedaten erstellen“ → „API-Schlüssel“ klicken und den Schlüssel kopieren.",
+      "Empfohlen: beim Schlüssel „API-Einschränkungen“ → „Schlüssel einschränken“ und nur YouTube Data API v3 wählen.",
+      "In Kozue: „Einstellungen“ → „Lesen“ → „YouTube-API-Schlüssel“. Schlüssel einfügen und „Schlüssel speichern“ klicken.",
+    ],
+    note: "Google gibt pro Projekt 10.000 Einheiten am Tag, und Kozue verbraucht eine pro 50 abgefragte Videos: bei 100 Kanälen etwa 4.000 am Tag. Kozue schaut sich die letzten 15 Videos jedes Kanals an, daher kann ein Dauer-Livestream fehlen, der vor Monaten begann. Mit dem Schlüssel kannst du Kanäle auch über ihren @Namen hinzufügen; ohne ihn nimm die Kanal-ID (auf YouTube „Kanal teilen“ → „Kanal-ID kopieren“). Der Schlüssel wird verschlüsselt auf deinem PC gespeichert und nur an Google gesendet. Die Menünamen der Konsole können je nach Sprache abweichen.",
+  },
   faqH: 'Häufige Fragen',
   faq: [
     ['Ist Kozue kostenlos?', 'Ja. Kostenlos im Microsoft Store und auf GitHub, ohne Werbung und ohne In-App-Käufe.'],

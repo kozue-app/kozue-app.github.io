@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">サービスにつなぐ</a><ul><li><a href="#local">サーバーなし</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader、BazQux など Google Reader API に対応したサービス</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">Fever API（FreshRSS、Miniflux、Selfoss）</a></li></ul></li>
       <li><a href="#trouble">つながらないとき</a></li>
+      <li><a href="#youtube">YouTube のライブ: API キー</a></li>
       <li><a href="#faq">よくある質問</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">つながらないとき</h2>
   <p>Kozue は何が起きたか、どうすればよいかを表示します。よくあるケース：</p>
   <ul><li><strong>パスワードが無効：</strong>FreshRSS ではウェブのパスワードではなく API パスワードを使います。Nextcloud ではアプリパスワードがおすすめです（2 段階認証を使っている場合は必須）。</li><li><strong>「そのアドレスは…ではありません」：</strong>アドレスの末尾（<code dir="ltr">/api/greader.php</code>、<code dir="ltr">/api/fever.php</code>、<code dir="ltr">/fever/</code>）を確認してください。Miniflux では <code dir="ltr">/v1</code> を付けません。</li><li><strong><code dir="ltr">http://</code>：</strong>Kozue が <code dir="ltr">http://</code> を使うのは、家庭内のネットワークか Tailscale の中だけです。インターネット上では、アドレスは <code dir="ltr">https://</code> でなければなりません。</li><li><strong>証明書が無効：</strong>期限切れ、自己署名、または別の名前のものです。この場合、Kozue はパスワードを送りません。</li><li><strong>Tailscale や VPN：</strong>サーバーが Tailscale 上にあるなら、Tailscale が接続されているか確認してください。NordVPN などの VPN を使う場合は、Kozue と Tailscale をそのスプリットトンネリングに追加してください。</li></ul>
+  <h2 id="youtube">YouTube のライブ: API キー</h2>
+  <p>YouTube チャンネルがライブを始めたときに Kozue から知らせることができます。それには YouTube API キー（無料・あなた専用）が必要です。YouTube の規約で認められていないため、Kozue は YouTube のページを読み取りません。キーがない場合、ライブに追加した YouTube チャンネルはそのページへのショートカットになります。</p>
+  <ol><li>Google アカウントで <a href="https://console.cloud.google.com/">Google Cloud Console</a> にログインし、プロジェクトを作成します（例: 「Kozue」）。カードの登録は不要です。</li><li>「API とサービス」→「ライブラリ」で <strong>YouTube Data API v3</strong> を検索し、「有効にする」をクリックします。</li><li>「API とサービス」→「認証情報」で「認証情報を作成」→「API キー」をクリックし、キーをコピーします。</li><li>おすすめ: そのキーの「API の制限」→「キーを制限」で、YouTube Data API v3 だけを選びます。</li><li>Kozue で「設定」→「閲覧」→「YouTube API キー」にキーを貼り付け、「キーを保存」をクリックします。</li></ol>
+  <p class="note">Google はプロジェクトごとに 1 日 10,000 ユニットを提供し、Kozue は動画 50 本の確認ごとに 1 ユニットを使います。100 チャンネルなら 1 日約 4,000 です。Kozue は各チャンネルの最新 15 本を確認するため、何か月も前に始まった 24 時間配信は表示されないことがあります。キーがあればチャンネルを @ハンドルでも追加できます。キーがない場合はチャンネル ID を使ってください（YouTube の「チャンネルを共有」→「チャンネル ID をコピー」）。キーは PC に暗号化して保存され、Google にだけ送られます。コンソールのメニュー名は言語によって異なる場合があります。</p>
   <h2 id="faq">よくある質問</h2>
   <h3 id="faq-1">Kozue は無料ですか？</h3>
   <p>はい。Microsoft Store でも GitHub でも無料で、広告もアプリ内課金もありません。</p>

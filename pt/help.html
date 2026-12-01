@@ -57,6 +57,7 @@
     <ol>
       <li><a href="#services">Conectar o seu serviço</a><ul><li><a href="#local">Sem servidor</a></li><li><a href="#miniflux">Miniflux</a></li><li><a href="#freshrss">FreshRSS</a></li><li><a href="#greader">The Old Reader, BazQux e outros com API do Google Reader</a></li><li><a href="#inoreader">Inoreader</a></li><li><a href="#nextcloud">Nextcloud News</a></li><li><a href="#feedbin">Feedbin</a></li><li><a href="#newsblur">NewsBlur</a></li><li><a href="#ttrss">Tiny Tiny RSS</a></li><li><a href="#fever">API do Fever (FreshRSS, Miniflux, Selfoss)</a></li></ul></li>
       <li><a href="#trouble">Se não conectar</a></li>
+      <li><a href="#youtube">Diretos do YouTube: a chave da API</a></li>
       <li><a href="#faq">Perguntas frequentes</a></li>
     </ol>
   </nav>
@@ -120,6 +121,10 @@
   <h2 id="trouble">Se não conectar</h2>
   <p>O Kozue diz o que aconteceu e o que fazer. Os casos mais comuns:</p>
   <ul><li><strong>Senha inválida:</strong> no FreshRSS vai a senha de API, não a do site; no Nextcloud, melhor uma senha de aplicativo (obrigatória se você usa a verificação em duas etapas).</li><li><strong>“Esse endereço não é de…”:</strong> confira o final do endereço (<code dir="ltr">/api/greader.php</code>, <code dir="ltr">/api/fever.php</code>, <code dir="ltr">/fever/</code>). No Miniflux, sem <code dir="ltr">/v1</code>.</li><li><strong><code dir="ltr">http://</code>:</strong> o Kozue só usa <code dir="ltr">http://</code> dentro da sua rede local ou do Tailscale. Na internet, o endereço precisa ser <code dir="ltr">https://</code>.</li><li><strong>Certificado inválido:</strong> expirado, autoassinado ou de outro nome. Assim o Kozue não envia a sua senha.</li><li><strong>Tailscale ou uma VPN:</strong> se o seu servidor está no Tailscale, verifique se o Tailscale está conectado. Com uma VPN como a NordVPN, coloque o Kozue e o Tailscale no split tunneling dela.</li></ul>
+  <h2 id="youtube">Diretos do YouTube: a chave da API</h2>
+  <p>O Kozue pode avisar-te quando os teus canais do YouTube entram em direto. Para isso precisa de uma chave da API do YouTube, gratuita e tua: o Kozue não lê as páginas do YouTube, porque os termos não o permitem. Sem chave, os canais do YouTube que adicionas a Ao vivo são atalhos para a sua página.</p>
+  <ol><li>Entra na <a href="https://console.cloud.google.com/">Google Cloud Console</a> com a tua conta Google e cria um projeto (por exemplo, «Kozue»). Não é preciso cartão.</li><li>Em «APIs e serviços» → «Biblioteca», procura <strong>YouTube Data API v3</strong> e clica em «Ativar».</li><li>Em «APIs e serviços» → «Credenciais», clica em «Criar credenciais» → «Chave de API» e copia a chave.</li><li>Recomendado: nessa chave, «Restrições de API» → «Restringir chave», e escolhe só YouTube Data API v3.</li><li>No Kozue: «Configurações» → «Leitura» → «Chave da API do YouTube». Cola a chave e clica em «Guardar a chave».</li></ol>
+  <p class="note">A Google dá 10 000 unidades por dia e por projeto, e o Kozue gasta uma por cada 50 vídeos que consulta: com 100 canais, cerca de 4000 por dia. O Kozue vê os últimos 15 vídeos de cada canal, por isso pode não ver um direto contínuo que começou há meses. Com a chave também podes adicionar canais pelo @nome; sem ela, usa o ID do canal (no YouTube, «Compartilhar canal» → «Copiar ID do canal»). A chave fica cifrada no teu PC e só é enviada à Google. Os nomes dos menus da consola podem variar conforme o idioma.</p>
   <h2 id="faq">Perguntas frequentes</h2>
   <h3 id="faq-1">O Kozue é gratuito?</h3>
   <p>Sim. Gratuito na Microsoft Store e no GitHub, sem anúncios nem compras no app.</p>
