@@ -2,6 +2,12 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.42.0 · 1 Dec 2026
+
+### Changed
+- YouTube live streams, without reading YouTube's pages (its terms don't allow it): with a YouTube API key, free and yours (Settings → Reading → “YouTube API key”; how to get one, in the help on kozue.app), Kozue reads each channel's RSS feed and asks the API which ones are live. Without a key, the YouTube channels in Live are shortcuts to their page, like Twitch ones, and you add them with the channel ID instead of `@handle`.
+- The privacy policy explains what is sent to the YouTube API if you enter a key.
+
 ## 0.41.0 · 1 Dec 2026
 
 ### Added

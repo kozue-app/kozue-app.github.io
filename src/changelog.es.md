@@ -2,6 +2,12 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.42.0 · 1 dic 2026
+
+### Cambiado
+- Directos de YouTube, sin leer las páginas de YouTube (sus condiciones no lo permiten): con una clave de la API de YouTube, gratis y tuya (Ajustes → Lectura → «Clave de la API de YouTube»; cómo sacarla, en la ayuda de kozue.app), Kozue mira el feed RSS de cada canal y pregunta a la API cuáles emiten. Sin clave, los canales de YouTube de Directos son accesos directos a su página, como los de Twitch, y se añaden con el ID del canal en vez de `@nombre`.
+- La política de privacidad cuenta qué se manda a la API de YouTube si pones la clave.
+
 ## 0.41.0 · 1 dic 2026
 
 ### Añadido

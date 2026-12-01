@@ -43,6 +43,9 @@
   <div class="wrap doc"><article>
 <h1>What's new in Kozue</h1>
 <p>What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on <a href="https://github.com/kozue-app/kozue/releases">GitHub</a>.</p>
+<h2>0.42.0 · 1 Dec 2026</h2>
+<h3>Changed</h3>
+<ul><li>YouTube live streams, without reading YouTube's pages (its terms don't allow it): with a YouTube API key, free and yours (Settings → Reading → “YouTube API key”; how to get one, in the help on kozue.app), Kozue reads each channel's RSS feed and asks the API which ones are live. Without a key, the YouTube channels in Live are shortcuts to their page, like Twitch ones, and you add them with the channel ID instead of <code dir="ltr">@handle</code>.</li><li>The privacy policy explains what is sent to the YouTube API if you enter a key.</li></ul>
 <h2>0.41.0 · 1 Dec 2026</h2>
 <h3>Added</h3>
 <ul><li>Beta channel: “Try beta versions” (Settings → Data, off by default) makes Kozue also get test versions (X.Y.Z-beta.N), which come out on GitHub before the final version. It never goes back a version: if you turn it off, it stays on the beta until the next final version.</li><li>In the help (<code dir="ltr">?</code>), “Feedback and suggestions” opens Kozue's Discussions on GitHub.</li></ul>
