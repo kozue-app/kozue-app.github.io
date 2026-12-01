@@ -2,6 +2,11 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.40.1 · 1 dic 2026
+
+### Añadido
+- Mientras Kozue descarga una versión nueva, Ajustes → Datos enseña cuánto lleva: el porcentaje en el estado y una barra de progreso.
+
 ## 0.40.0 · 1 dic 2026
 
 ### Añadido
