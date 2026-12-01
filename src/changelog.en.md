@@ -2,6 +2,12 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.41.0 · 1 Dec 2026
+
+### Added
+- Beta channel: “Try beta versions” (Settings → Data, off by default) makes Kozue also get test versions (X.Y.Z-beta.N), which come out on GitHub before the final version. It never goes back a version: if you turn it off, it stays on the beta until the next final version.
+- In the help (`?`), “Feedback and suggestions” opens Kozue's Discussions on GitHub.
+
 ## 0.40.1 · 1 Dec 2026
 
 ### Added
