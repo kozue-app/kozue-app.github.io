@@ -1,6 +1,6 @@
 # Kozue Privacy Policy
 
-Last updated: November 30, 2026
+Last updated: December 1, 2026
 
 [Español](PRIVACY.es.md)
 
@@ -41,6 +41,7 @@ Kozue only connects to what you choose to use:
 - **Nostr relays**, if you follow a Nostr author without a server: Kozue asks public relays (such as `relay.damus.io`, `nos.lol`, `relay.primal.net` and `nostr.mom`), the ones the author announces and the ones that keep that list (such as `purplepag.es`) for their articles and profile. They receive the public key of the author you follow.
 - **Radio stations and podcasts** you listen to.
 - **Radio Browser** (`radio-browser.info`, an open directory of radio stations), only if you add a station by its website address and the stream isn't on the page: Kozue sends it the station's name to look up its stream.
+- **GitHub** (`api.github.com` and `github.com`), to check for updates, if “Check for updates” is on (Settings → Data; on by default): when Kozue opens and every 6 hours it asks for the latest version, and the installer downloads it from there. Nothing of yours is sent, only the Kozue version. The Microsoft Store version doesn't do this: the Store updates it.
 - **Optional services you set up yourself** (Live and Nostr): Kozue requests what you need through the address you enter.
 
 In all these connections, the receiving server sees your IP address and the usual data of a web request, as with any browser. Kozue adds no identifiers of its own.
@@ -51,7 +52,7 @@ Kozue never sends errors on its own. In Settings → Diagnostics you can view, c
 
 ## Downloads and updates
 
-If you download Kozue from the Microsoft Store, winget or GitHub, Microsoft or GitHub handle the data of that download under their own policies. Kozue does not receive that data.
+If you download Kozue from the Microsoft Store, winget or GitHub, or Kozue updates itself from GitHub, Microsoft or GitHub handle the data of that download under their own policies. Kozue does not receive that data.
 
 ## This website (kozue.app)
 
