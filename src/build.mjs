@@ -307,8 +307,8 @@ function help(l) {
     + `\n  <div class="wrap doc help"><article>\n  ${body}\n  </article></div>\n` + foot(l, pathFor, langs);
 }
 
-// Textos legales en es y en, desde src/<nombre>.<idioma>.md: la privacidad y la licencia de uso (copias de legal/ de
-// kozue-source; al cambiarlas allí, copiarlas aquí).
+// Páginas en es y en, desde src/<nombre>.<idioma>.md: la privacidad y la licencia de uso (copias de legal/ de
+// kozue-source; al cambiarlas allí, copiarlas aquí), las novedades y la guía para probar Kozue (beta.<idioma>.md).
 function doc(name, l) {
   const src = fs.readFileSync(path.join(ROOT, 'src', `${name}.${l}.md`), 'utf8');
   const title = src.match(/^# (.+)$/m)[1];
@@ -383,9 +383,9 @@ function notFound() {
 }
 
 for (const l of LANGS) write(`${l}/index.html`, home(l));
-for (const l of ['es', 'en']) for (const name of ['privacy', 'eula', 'changelog']) write(`${l}/${name}.html`, doc(name, l));
+for (const l of ['es', 'en']) for (const name of ['privacy', 'eula', 'changelog', 'beta']) write(`${l}/${name}.html`, doc(name, l));
 for (const l of Object.keys(HELP)) write(`${l}/help.html`, help(l));
 write('impressum.html', impressum());
 write('index.html', root());
 write('404.html', notFound());
-console.log(`${LANGS.length} idiomas, privacidad y licencia (es, en), impressum, raíz y 404.`);
+console.log(`${LANGS.length} idiomas, privacidad, licencia y guía de la beta (es, en), impressum, raíz y 404.`);

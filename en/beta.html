@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Kozue</title>
+<meta name="description" content="Try Kozue">
+<link rel="canonical" href="https://kozue.app/en/beta.html">
+<link rel="alternate" hreflang="es" href="https://kozue.app/es/beta.html">
+<link rel="alternate" hreflang="en" href="https://kozue.app/en/beta.html">
+<link rel="alternate" hreflang="x-default" href="https://kozue.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try Kozue">
+<meta property="og:description" content="Try Kozue">
+<meta property="og:url" content="https://kozue.app/en/beta.html">
+
+<meta name="theme-color" content="#13213f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/icono-300.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/en/"><img src="/assets/img/icono-71.png" alt="" width="30" height="30">Kozue</a>
+    <nav class="nav" aria-label="Kozue">
+      <a href="/en/#funciones">Features</a>
+      <a href="/en/#descargar">Download</a>
+      <a href="/en/help.html">Help</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="https://github.com/kozue-app/kozue">GitHub</a>
+      <label class="lang"><span class="skip">Language</span>
+        <select id="lang" aria-label="Language" data-path="/{l}/beta.html">
+          <option value="es" lang="es">Español</option><option value="en" lang="en" selected>English</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="wrap doc"><article>
+<h1>Try Kozue</h1>
+<p><a href="/es/beta.html">Español</a></p>
+<p>Kozue is in beta until 1.0. We're looking for people who use it every day to read their feeds and tell us what breaks, what's in the way and what's missing. You don't need to code or sign up anywhere: just use it and tell us.</p>
+<h2>Getting started</h2>
+<ul><li><strong>Install Kozue</strong> from the <a href="https://apps.microsoft.com/detail/9N1N12TKRVL7">Microsoft Store</a> or with the installer from <a href="https://github.com/kozue-app/kozue/releases">GitHub</a>. Both update themselves.</li><li><strong>To get betas before anyone else</strong> (from 0.41.0): use the GitHub installer and turn on “Settings” → “Data” → “Try beta versions”. Betas may have bugs; if it's not for you, turn it off and Kozue will move on to the next final version. The Store version doesn't get betas.</li><li><strong>If you like, say hi</strong> in <a href="https://github.com/kozue-app/kozue/discussions">Discussions</a>: knowing which service you use and how many feeds you have helps us know what to test.</li></ul>
+<h2>What to try</h2>
+<ul><li><strong>Your feed service:</strong> Miniflux, FreshRSS, Inoreader, Feedbin, Nextcloud News, Tiny Tiny RSS, NewsBlur or Fever, or “No server”, with everything on your PC. The more feeds, the better.</li><li><strong>Daily reading:</strong> marking as read, favorites, tags, search, full text, the timeline and filters.</li><li><strong>Video and audio:</strong> YouTube videos, podcasts, radio stations, live streams and the floating window.</li><li><strong>Keyboard and accessibility:</strong> the shortcuts (press <code dir="ltr">?</code>), Narrator or NVDA, Windows high contrast and text size.</li><li><strong>Your language:</strong> Kozue comes in 13 languages. If a translation sounds odd, let us know.</li><li><strong>Offline:</strong> reading on a laptop without a connection and having everything sync when it's back.</li></ul>
+<h2>How to tell us</h2>
+<ul><li><strong>Bugs:</strong> in Kozue, “Settings” → “Diagnostics” → “Send to GitHub…” prepares the report, without your addresses or passwords, and you review it before sending. You can also open a <a href="https://github.com/kozue-app/kozue/issues/new/choose">bug report</a> by hand.</li><li><strong>Ideas, questions and opinions:</strong> in <a href="https://github.com/kozue-app/kozue/discussions">Discussions</a>, or with the “Feedback and suggestions” button in Kozue's help (<code dir="ltr">?</code>).</li><li><strong>No GitHub account:</strong> write to hello@kozue.app.</li><li><strong>What helps most:</strong> your Kozue version (in the title of “Settings”), the service you use, what you did and what you expected to happen.</li></ul>
+<p>You can write in English or Spanish.</p>
+<h2>What happens to what you send</h2>
+<p>Kozue sends nothing on its own: no statistics, no errors. What you write on GitHub is public and handled by GitHub under its policy; what you send by email is read only by us. More in the <a href="/en/privacy.html">privacy policy</a>.</p>
+<h2>Until when</h2>
+<p>Until 1.0. It ships once the beta has gone two weeks without serious bugs. Thanks for helping!</p>
+  </article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yukio Mizuta</span>
+    <a href="/en/help.html">Help</a>
+    <a href="/en/changelog.html">What's new</a>
+    <a href="/en/privacy.html">Privacy</a>
+    <a href="/en/eula.html">License agreement</a>
+    <a href="/impressum.html">Legal notice</a>
+    <a href="https://github.com/kozue-app/kozue/issues">Report a bug</a>
+    <span>Contact: <span class="mail">hello@kozue.app</span></span>
+    <nav class="langs" aria-label="Language"><a href="/es/beta.html" lang="es" hreflang="es">Español</a><a href="/en/beta.html" lang="en" hreflang="en">English</a></nav>
+  </div>
+</footer>
+<script>
+  // Al elegir idioma: se recuerda (solo en este navegador) y se va a esa versión.
+  document.getElementById('lang').addEventListener('change', (ev) => {
+    const l = ev.target.value;
+    try { localStorage.setItem('kozue-web-lang', l); } catch {}
+    location.href = ev.target.dataset.path.replace('{l}', l);
+  });
+  document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kozue-web-lang', a.lang); } catch {} }));
+  const copy = document.getElementById('copy');
+  if (copy) copy.addEventListener('click', async () => {
+    const code = document.getElementById('winget');
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = copy.dataset.selected; }
+    setTimeout(() => { copy.textContent = copy.dataset.label; }, 1800);
+  });
+</script>
+</body>
+</html>
