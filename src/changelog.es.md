@@ -2,6 +2,11 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.43.0 · 2 dic 2026
+
+### Cambiado
+- Sin conexión con cuentas de Google Reader (FreshRSS, Inoreader, BazQux…): la descarga en segundo plano ya no vuelve a bajar todos los no leídos y favoritos cada vez. Pide solo la lista de artículos, la compara con lo guardado y baja únicamente lo nuevo o lo que cambió en el servidor desde la última vez; lo que leíste o quitaste de favoritos en otro equipo se corrige sin volver a bajarlo. Menos datos y sincronizaciones más rápidas.
+
 ## 0.42.0 · 1 dic 2026
 
 ### Cambiado

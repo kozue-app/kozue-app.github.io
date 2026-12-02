@@ -2,6 +2,11 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.43.0 · 2 Dec 2026
+
+### Changed
+- Offline with Google Reader accounts (FreshRSS, Inoreader, BazQux…): the background download no longer fetches all your unread and starred articles every time. It only asks for the list of articles, compares it with what is saved and downloads just what is new or has changed on the server since last time; what you read or unstarred on another device is updated without downloading it again. Less data and faster syncs.
+
 ## 0.42.0 · 1 Dec 2026
 
 ### Changed

@@ -43,6 +43,9 @@
   <div class="wrap doc"><article>
 <h1>Novedades de Kozue</h1>
 <p>Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en <a href="https://github.com/kozue-app/kozue/releases">GitHub</a>.</p>
+<h2>0.43.0 · 2 dic 2026</h2>
+<h3>Cambiado</h3>
+<ul><li>Sin conexión con cuentas de Google Reader (FreshRSS, Inoreader, BazQux…): la descarga en segundo plano ya no vuelve a bajar todos los no leídos y favoritos cada vez. Pide solo la lista de artículos, la compara con lo guardado y baja únicamente lo nuevo o lo que cambió en el servidor desde la última vez; lo que leíste o quitaste de favoritos en otro equipo se corrige sin volver a bajarlo. Menos datos y sincronizaciones más rápidas.</li></ul>
 <h2>0.42.0 · 1 dic 2026</h2>
 <h3>Cambiado</h3>
 <ul><li>Directos de YouTube, sin leer las páginas de YouTube (sus condiciones no lo permiten): con una clave de la API de YouTube, gratis y tuya (Ajustes → Lectura → «Clave de la API de YouTube»; cómo sacarla, en la ayuda de kozue.app), Kozue mira el feed RSS de cada canal y pregunta a la API cuáles emiten. Sin clave, los canales de YouTube de Directos son accesos directos a su página, como los de Twitch, y se añaden con el ID del canal en vez de <code dir="ltr">@nombre</code>.</li><li>La política de privacidad cuenta qué se manda a la API de YouTube si pones la clave.</li></ul>
