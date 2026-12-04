@@ -2,6 +2,21 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.44.0 · 4 Dec 2026
+
+Accessibility: tested end to end with NVDA.
+
+### Changed
+- Enter moves forward one column and Esc goes back: in the sidebar, Enter opens the view and moves to the list; in the list, it moves to the article text. To open the article in the browser, o or v.
+- m (and the read button or menu item) says “Marked as read” or “Marked as unread”, and refreshing (r, Shift+R or ↻) tells you when it starts and when it ends, with the unread count.
+
+### Fixed
+- With NVDA, j/k didn't move through the list (NVDA stayed in browse mode and took the letters as its own shortcuts) and there was no way to read the open article. Now the sidebar is a tree and the list a listbox: NVDA switches to focus mode on its own, the keys reach Kozue and the article is read in full (Insert+↓).
+- With NVDA, when Kozue refreshes on its own or you mark an article as read, it no longer announces a nameless row or repeats the article.
+- Screen readers hear “1003 unread” in the sidebar instead of a bare number, and “Unread” on the articles in the list you haven't read.
+- Dialogs with a screen reader: each field reads its label (before, the placeholder or nothing), option groups are navigated with the arrow keys, the icon buttons have names and the help (?) is read shortcut by shortcut, each key with what it does.
+- Screen readers read Kozue's notifications (before, none were heard).
+
 ## 0.43.0 · 2 Dec 2026
 
 ### Changed

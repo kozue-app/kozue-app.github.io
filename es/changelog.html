@@ -43,6 +43,12 @@
   <div class="wrap doc"><article>
 <h1>Novedades de Kozue</h1>
 <p>Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en <a href="https://github.com/kozue-app/kozue/releases">GitHub</a>.</p>
+<h2>0.44.0 · 4 dic 2026</h2>
+<p>Accesibilidad: probado de principio a fin con NVDA.</p>
+<h3>Cambiado</h3>
+<ul><li>Intro avanza una columna y Esc vuelve a la anterior: en la barra lateral, Intro abre la vista y lleva a la lista; en la lista, lleva al texto del artículo. Para abrir el artículo en el navegador, o o v.</li><li>m (y el botón o el menú de leído) avisa «Marcado como leído» o «Marcado como no leído», y recargar (r, Shift+R o ↻) avisa al empezar y al terminar, con los artículos sin leer.</li></ul>
+<h3>Arreglado</h3>
+<ul><li>Con NVDA, j/k no movían la lista (NVDA se quedaba en modo exploración y las letras eran atajos suyos) y no había forma de leer el artículo abierto. Ahora la barra lateral es un árbol y la lista, una lista de opciones: NVDA pasa solo a modo foco, las teclas llegan a Kozue y el artículo se lee entero (Insert+↓).</li><li>Con NVDA, al actualizarse Kozue sola o al marcar un artículo como leído, ya no se anuncia una fila sin nombre ni se repite el artículo.</li><li>El lector de pantalla oye «1003 sin leer» en la barra lateral, en vez del número suelto, y «Sin leer» en los artículos de la lista que no se han leído.</li><li>Diálogos con lector de pantalla: cada campo lee su etiqueta (antes, el texto de ejemplo o nada), los grupos de opciones se recorren con las flechas, los botones de elegir icono tienen nombre y la ayuda (?) se lee atajo a atajo, cada tecla con lo que hace.</li><li>El lector de pantalla lee los avisos de Kozue (antes no se oía ninguno).</li></ul>
 <h2>0.43.0 · 2 dic 2026</h2>
 <h3>Cambiado</h3>
 <ul><li>Sin conexión con cuentas de Google Reader (FreshRSS, Inoreader, BazQux…): la descarga en segundo plano ya no vuelve a bajar todos los no leídos y favoritos cada vez. Pide solo la lista de artículos, la compara con lo guardado y baja únicamente lo nuevo o lo que cambió en el servidor desde la última vez; lo que leíste o quitaste de favoritos en otro equipo se corrige sin volver a bajarlo. Menos datos y sincronizaciones más rápidas.</li></ul>

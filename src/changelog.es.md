@@ -2,6 +2,21 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.44.0 · 4 dic 2026
+
+Accesibilidad: probado de principio a fin con NVDA.
+
+### Cambiado
+- Intro avanza una columna y Esc vuelve a la anterior: en la barra lateral, Intro abre la vista y lleva a la lista; en la lista, lleva al texto del artículo. Para abrir el artículo en el navegador, o o v.
+- m (y el botón o el menú de leído) avisa «Marcado como leído» o «Marcado como no leído», y recargar (r, Shift+R o ↻) avisa al empezar y al terminar, con los artículos sin leer.
+
+### Arreglado
+- Con NVDA, j/k no movían la lista (NVDA se quedaba en modo exploración y las letras eran atajos suyos) y no había forma de leer el artículo abierto. Ahora la barra lateral es un árbol y la lista, una lista de opciones: NVDA pasa solo a modo foco, las teclas llegan a Kozue y el artículo se lee entero (Insert+↓).
+- Con NVDA, al actualizarse Kozue sola o al marcar un artículo como leído, ya no se anuncia una fila sin nombre ni se repite el artículo.
+- El lector de pantalla oye «1003 sin leer» en la barra lateral, en vez del número suelto, y «Sin leer» en los artículos de la lista que no se han leído.
+- Diálogos con lector de pantalla: cada campo lee su etiqueta (antes, el texto de ejemplo o nada), los grupos de opciones se recorren con las flechas, los botones de elegir icono tienen nombre y la ayuda (?) se lee atajo a atajo, cada tecla con lo que hace.
+- El lector de pantalla lee los avisos de Kozue (antes no se oía ninguno).
+
 ## 0.43.0 · 2 dic 2026
 
 ### Cambiado
