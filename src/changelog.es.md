@@ -2,6 +2,24 @@
 
 Lo que cambia en cada versión, desde la primera publicada. La Microsoft Store actualiza Kozue sola; el instalador de cada versión está en [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.45.1 · 12 dic 2026
+
+### Arreglado
+- Si abrías un artículo justo mientras se actualizaba la lista, quedaba abierto pero sin seleccionar, y las teclas (m, f, j…) no actuaban sobre él.
+
+## 0.45.0 · 12 dic 2026
+
+Los artículos nuevos se ven, y la lista no se mueve al actualizar.
+
+### Añadido
+- «5 nuevos arriba»: si llegan artículos por encima de lo que estás viendo en la lista, sale un botón que lleva a ellos. Cuenta solo los que aún no has visto, también los que llegan con una fecha anterior (algunos vídeos), y no hace falta activar «Posición en la línea de tiempo».
+
+### Arreglado
+- **Actualizar ya no mueve la lista**: si no había ningún artículo abierto (o el abierto ya no estaba en la lista, como en «Sin leer» al quedar leído), volvía arriba del todo, también al actualizarse sola. Ahora se queda en lo que estabas viendo.
+- Volver a la posición guardada y «Hoy» (S y D) llevan al artículo exacto. Antes la lista podía quedarse unos artículos más allá.
+- Al eliminar una cuenta se borra también lo que Kozue guardaba de ella en el PC: etiquetas, enlaces, filtros, emisoras, canales, ajustes de cada fuente y posiciones. Antes se quedaba guardado, y si era la única cuenta, la siguiente que añadías lo heredaba. El aviso dice ahora qué se borra; con la cuenta «En este PC», también que sus fuentes y artículos no se podrán recuperar.
+- Al eliminar la cuenta en uso teniendo otras, Kozue pasa a la siguiente. Antes seguía con la eliminada abierta.
+
 ## 0.44.0 · 4 dic 2026
 
 Accesibilidad: probado de principio a fin con NVDA.

@@ -2,6 +2,24 @@
 
 What changes in each version, since the first public one. The Microsoft Store updates Kozue on its own; the installer for each version is on [GitHub](https://github.com/kozue-app/kozue/releases).
 
+## 0.45.1 · 12 Dec 2026
+
+### Fixed
+- If you opened an article right while the list was refreshing, it stayed open but not selected, and the keys (m, f, j…) didn't act on it.
+
+## 0.45.0 · 12 Dec 2026
+
+New articles are easy to spot, and the list stays put when it refreshes.
+
+### Added
+- “5 new above”: when articles arrive above what you are looking at in the list, a button appears that takes you to them. It only counts the ones you haven't seen yet, including those that arrive with an earlier date (some videos), and you don't need to turn on “Timeline position”.
+
+### Fixed
+- **Refreshing no longer moves the list**: if no article was open (or the open one was no longer in the list, as in “Unread” once it was read), it jumped back to the top, even when Kozue refreshed on its own. Now it stays on what you were looking at.
+- Going back to the saved position and “Today” (S and D) take you to the exact article. Before, the list could end up a few articles further on.
+- Deleting an account also deletes what Kozue kept about it on the PC: tags, links, filters, stations, channels, settings for each feed and positions. Before, it stayed there, and if it was the only account, the next one you added inherited it. The warning now says what gets deleted; with the “On this PC” account, also that its feeds and articles can't be recovered.
+- When you delete the account in use and have others, Kozue switches to the next one. Before, it stayed on the deleted one.
+
 ## 0.44.0 · 4 Dec 2026
 
 Accessibility: tested end to end with NVDA.
