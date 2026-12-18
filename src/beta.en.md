@@ -6,7 +6,7 @@ Kozue is in beta until 1.0. We're looking for people who use it every day to rea
 
 ## Getting started
 
-- **Install Kozue** from the [Microsoft Store](https://apps.microsoft.com/detail/9N1N12TKRVL7) or with the installer from [GitHub](https://github.com/kozue-app/kozue/releases). Both update themselves.
+- **Install Kozue** from the [Microsoft Store](https://apps.microsoft.com/detail/9N1N12TKRVL7?cid=kozue-web) or with the installer from [GitHub](https://github.com/kozue-app/kozue/releases). Both update themselves.
 - **To get betas before anyone else** (from 0.41.0): use the GitHub installer and turn on “Settings” → “Data” → “Try beta versions”. Betas may have bugs; if it's not for you, turn it off and Kozue will move on to the next final version. The Store version doesn't get betas.
 - **If you like, say hi** in [Discussions](https://github.com/kozue-app/kozue/discussions): knowing which service you use and how many feeds you have helps us know what to test.
 

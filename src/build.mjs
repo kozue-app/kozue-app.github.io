@@ -12,7 +12,7 @@ const SITE = 'https://kozue.app';
 // Cuando estén publicados, a true: salen los botones de la Store y el comando de winget en la portada.
 const STORE_LIVE = true;
 const WINGET_LIVE = false;
-const STORE_URL = 'https://apps.microsoft.com/detail/9N1N12TKRVL7';
+const STORE_URL = 'https://apps.microsoft.com/detail/9N1N12TKRVL7?cid=kozue-web';
 const RELEASES = 'https://github.com/kozue-app/kozue/releases/latest';
 const LANG_KEY = 'kozue-web-lang';
 
